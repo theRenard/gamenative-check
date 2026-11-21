@@ -23,6 +23,63 @@ function element(tag, label) {
   return node;
 }
 
+const libraryRows = new Map(Object.entries(stores).map(([key, name]) => {
+  const row = element("div", "");
+  get("imported-libraries").append(row);
+  return [key, { row, name }];
+}));
+
+function renderImportedLibrary(key, snapshot) {
+  const { row, name } = libraryRows.get(key);
+  if (!snapshot) {
+    row.replaceChildren(element("p", t("libraryCount", name, t("unconfigured"))));
+    return;
+  }
+  const games = snapshot.games;
+  const count = t(games.length === 1 ? "oneImportedTitle" : "importedTitleCount", games.length);
+  const details = element("details", "");
+  details.open = row.firstElementChild?.open ?? false;
+  details.append(element("summary", t("libraryCount", name, count)));
+  const updatedAt = new Date(snapshot.updatedAt);
+  if (Number.isFinite(updatedAt.getTime())) {
+    const date = element("p", t("updated", updatedAt.toLocaleString(api.i18n.getUILanguage())));
+    date.className = "muted";
+    details.append(date);
+  }
+  if (games.length) {
+    const search = element("input", "");
+    search.type = "search";
+    search.placeholder = t("searchImportedTitles");
+    search.setAttribute("aria-label", t("searchStoreTitles", name));
+    const list = element("ul", "");
+    const empty = element("p", t("noImportedMatches"));
+    const titles = games.map(game => game.title || t("untitledGame"))
+      .sort((a, b) => a.localeCompare(b, api.i18n.getUILanguage()))
+      .map(title => ({ title, normalized: normalize(title) }));
+    function renderTitles() {
+      if (!details.open) return;
+      const query = normalize(search.value);
+      const matches = titles.filter(game => game.normalized.includes(query));
+      list.replaceChildren(...matches.map(game => element("li", game.title)));
+      empty.hidden = matches.length > 0;
+    }
+    search.addEventListener("input", renderTitles);
+    details.addEventListener("toggle", renderTitles);
+    details.append(search, list, empty);
+    renderTitles();
+  }
+  row.replaceChildren(details);
+}
+
+try {
+  const snapshots = await api.storage.local.get(Object.keys(stores));
+  for (const key of libraryRows.keys()) renderImportedLibrary(key, snapshots[key]);
+} catch {
+  for (const { row, name } of libraryRows.values()) {
+    row.replaceChildren(element("p", t("libraryCount", name, t("librariesUnavailable"))));
+  }
+}
+
 async function check() {
   const title = titleInput.value.trim();
   if (!normalize(title)) return;
@@ -75,7 +132,9 @@ async function activeTab() {
 }
 
 async function save(key, games) {
-  await api.storage.local.set({ [key]: { games, updatedAt: Date.now() } });
+  const snapshot = { games, updatedAt: Date.now() };
+  await api.storage.local.set({ [key]: snapshot });
+  renderImportedLibrary(key, snapshot);
   get("sync").textContent = t("saved", stores[key], games.length);
   if (titleInput.value) check();
 }

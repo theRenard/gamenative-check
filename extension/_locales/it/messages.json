@@ -89,6 +89,12 @@
   "importSteam": {
     "message": "Importa da Steam"
   },
+  "importedLibraries": {
+    "message": "Librerie importate"
+  },
+  "importedTitleCount": {
+    "message": "$1 titoli"
+  },
   "importing": {
     "message": "Importazione in corso…"
   },
@@ -97,6 +103,12 @@
   },
   "invalidSearch": {
     "message": "Formato ricerca non riconosciuto"
+  },
+  "librariesUnavailable": {
+    "message": "lettura non riuscita"
+  },
+  "libraryCount": {
+    "message": "$1 · $2"
   },
   "localLibraries": {
     "message": "Le librerie importate sono salvate in questo browser. Ripeti l’importazione per aggiornarle."
@@ -116,8 +128,14 @@
   "noGame": {
     "message": "Nessun titolo corrispondente su GameNative."
   },
+  "noImportedMatches": {
+    "message": "Nessun titolo corrispondente."
+  },
   "noReports": {
     "message": "Nessun report per $1."
+  },
+  "oneImportedTitle": {
+    "message": "$1 titolo"
   },
   "onePerLine": {
     "message": "Un titolo per riga"
@@ -136,6 +154,12 @@
   },
   "saved": {
     "message": "$1 · $2 titoli salvati"
+  },
+  "searchImportedTitles": {
+    "message": "Cerca nei titoli importati"
+  },
+  "searchStoreTitles": {
+    "message": "Cerca titoli in $1"
   },
   "searching": {
     "message": "Ricerca su GameNative…"
@@ -169,6 +193,9 @@
   },
   "unreadableTab": {
     "message": "La scheda non è leggibile. Puoi inserire il titolo a mano."
+  },
+  "untitledGame": {
+    "message": "Titolo non disponibile"
   },
   "updated": {
     "message": "Aggiornata il $1"
