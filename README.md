@@ -25,3 +25,19 @@ Safari può rimuovere l’estensione temporanea dopo 24 ore o alla chiusura dell
 Il popup consulta l’API pubblica usata dalla [pagina di compatibilità](https://gamenative.app/compatibility/), inviando il titolo cercato. I report sono della community e riportano dispositivo, store, versione dell’app, valutazione ed eventuali FPS. Il popup mette prima l’Odin 3 e tratta i valori di 0 FPS come misurazioni mancanti.
 
 Per **For The King** sono stati osservati 13 report Adreno 830. I valori positivi andavano da 41 a 58 FPS. Un report Odin 3 indicava 58 FPS e 5/5, un altro 54 FPS e 5/5. Un report su un dispositivo Honor segnalava problemi al controller. Il numero di report e l’intervallo possono cambiare.
+
+## Licenza e sicurezza
+
+Il codice e le icone di Game Check sono distribuiti con licenza [MIT](LICENSE). Lo ZIP include la licenza. I servizi e i marchi citati mantengono le proprie condizioni.
+
+Per ricreare lo ZIP dai sorgenti con Python 3 e Node.js:
+
+```sh
+python3 scripts/check-package.py Game-Check-Safari.zip
+```
+
+Con `--verify-only`, lo stesso comando controlla che uno ZIP esistente contenga esattamente i file previsti e che il contenuto corrisponda ai sorgenti. Il controllo segnala anche variazioni dei permessi, sintassi JavaScript non valida e alcuni costrutti che richiedono revisione, come `eval` e assegnazioni a `innerHTML`.
+
+Il workflow [Package and security checks](.github/workflows/security.yml) esegue Gitleaks sulla cronologia Git e ClamAV sul sorgente dell’estensione e sullo ZIP ricostruito. Gli scanner sono gratuiti e girano sul runner di GitHub Actions. ClamAV scarica le firme dal proprio servizio senza inviare il pacchetto a un portale pubblico. L’esecuzione su repository privati usa la quota Actions del tuo piano. Questi controlli possono individuare segreti e malware noto, ma da soli non certificano la sicurezza del codice.
+
+L’estensione contatta GameNative con il titolo rilevato, Steam con SteamID e chiave durante l’importazione, e GOG dalla scheda autenticata durante l’importazione. Le liste importate restano nella memoria locale dell’estensione. L’estensione non include dipendenze JavaScript esterne.
