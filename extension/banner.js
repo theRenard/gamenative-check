@@ -35,16 +35,50 @@
     const root = next.attachShadow({ mode: "closed" });
     const css = new CSSStyleSheet();
     css.replaceSync(`
-      :host { color-scheme: light dark; }
-      section { font: 14px/1.5 system-ui, sans-serif; color: light-dark(#152630, #edf5fa); background: light-dark(#f0f8f8, #14252d); border-bottom: 1px solid light-dark(#b7cbcd, #3e5863); }
-      .inner { box-sizing: border-box; max-width: 1200px; margin: auto; padding: 12px 20px; }
-      header { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-      h2 { font-size: 15px; margin: 0; overflow-wrap: anywhere; }
-      header a { margin-left: auto; }
-      button { font: inherit; color: inherit; background: transparent; padding: 2px 7px; border: 1px solid currentColor; border-radius: 4px; cursor: pointer; }
-      a { color: light-dark(#075c63, #71ded9); }
-      ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin: 6px 0; }
-      p { margin: 4px 0; }
+      :host {
+        color-scheme: light dark;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        --shell: light-dark(#eee7d6, #252b25);
+        --ink: light-dark(#23291f, #f3edda);
+        --edge: light-dark(#827d6a, #707869);
+        --button: light-dark(#34533e, #bbd38f);
+        --button-ink: light-dark(#fffaf0, #182715);
+        --focus: light-dark(#1d5d40, #d6ed9c);
+      }
+      section {
+        font: 14px/1.45 system-ui, sans-serif;
+        color: var(--ink);
+        background: var(--shell);
+        border-bottom: 1px solid var(--edge);
+      }
+      .inner { box-sizing: border-box; max-width: 1200px; margin: auto; padding: 10px clamp(12px, 3vw, 20px); }
+      header { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 8px; }
+      h2 { flex: 1 1 16rem; min-width: 0; font: 700 14px/1.45 var(--mono); margin: 0; overflow-wrap: anywhere; }
+      .actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+      button {
+        font: 700 12px/1.45 var(--mono);
+        color: var(--button-ink);
+        background: var(--button);
+        padding: 4px 8px;
+        border: 1px solid var(--edge);
+        border-radius: 3px;
+        box-shadow: 0 2px var(--edge);
+        cursor: pointer;
+      }
+      button:active { transform: translateY(1px); box-shadow: 0 1px var(--edge); }
+      a { color: light-dark(#23513c, #c7e29b); text-underline-offset: 3px; }
+      :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+      .display {
+        padding: 7px 10px;
+        border: 3px solid light-dark(#4e5646, #788363);
+        border-radius: 7px;
+        background: #d6e5ad;
+        color: #23351f;
+        box-shadow: inset 0 2px #a4b77a;
+      }
+      ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin: 0; }
+      p { font: 600 13px/1.45 var(--mono); margin: 0; overflow-wrap: anywhere; }
+      ul + p { border-top: 1px dashed #647449; margin-top: 6px; padding-top: 6px; }
     `);
     const section = element("section", "");
     section.setAttribute("aria-label", "Game Check");
@@ -60,8 +94,12 @@
     dismiss.type = "button";
     dismiss.addEventListener("click", () => { closed = shown; next.remove(); });
     const heading = element("h2", game.title);
-    header.append(heading, link, dismiss);
+    const actions = element("div", "");
+    actions.className = "actions";
+    actions.append(link, dismiss);
+    header.append(heading, actions);
     const body = element("div", "");
+    body.className = "display";
     body.setAttribute("aria-live", "polite");
     body.append(element("p", t("checking")));
     inner.append(header, body);
