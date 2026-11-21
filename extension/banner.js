@@ -1,5 +1,7 @@
 (() => {
   const t = (key, ...args) => browser.i18n.getMessage(key, args.map(String));
+  const ownerAttribute = "data-game-check-banner-owner";
+  let ownsBanner = false;
   let host;
   let shown;
   let closed;
@@ -109,6 +111,12 @@
       shown = undefined;
       host?.remove();
       return;
+    }
+    // Separate extension instances have isolated globals, but share the document.
+    if (!ownsBanner) {
+      if (document.documentElement.hasAttribute(ownerAttribute)) return;
+      document.documentElement.setAttribute(ownerAttribute, "");
+      ownsBanner = true;
     }
     const key = `${location.origin}${location.pathname}\n${game.title}`;
     if (key === closed || (!force && key === shown && host?.isConnected)) return;
