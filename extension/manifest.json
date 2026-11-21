@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Game Check",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Controlla la tua collezione PC e i report GameNative per Adreno 830.",
   "permissions": [
     "activeTab",
@@ -14,7 +14,12 @@
   ],
   "action": {
     "default_title": "Game Check",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/toolbar-16.png",
+      "32": "icons/toolbar-32.png",
+      "48": "icons/toolbar-48.png"
+    }
   },
   "background": {
     "service_worker": "background.js",
@@ -32,5 +37,10 @@
       ],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  }
 }
