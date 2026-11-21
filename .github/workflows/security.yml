@@ -19,8 +19,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Build and verify Safari ZIP
-        run: python3 scripts/check-package.py /tmp/Game-Check-Safari.zip
+      - name: Build and verify browser packages
+        run: |
+          for browser in safari chrome firefox; do
+            python3 scripts/check-package.py --target "$browser" "/tmp/game-check-$browser.zip"
+          done
 
       - name: Install scanners
         run: |
@@ -36,4 +39,4 @@ jobs:
           sudo freshclam
 
       - name: Scan extension and ZIP
-        run: clamscan --recursive --infected extension /tmp/Game-Check-Safari.zip
+        run: clamscan --recursive --infected extension /tmp/game-check-{safari,chrome,firefox}.zip

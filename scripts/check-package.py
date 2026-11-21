@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a Safari archive whose entries exactly match the reviewed source files."""
+"""Build a WebExtension archive whose entries exactly match the reviewed source files."""
 
 import argparse
 import json
@@ -74,6 +74,24 @@ def checked_files():
     return payload
 
 
+def for_browser(payload, target):
+    if target == "safari":
+        return payload
+    manifest = json.loads(payload["manifest.json"])
+    manifest["action"]["default_icon"] = {
+        str(size): manifest["icons"]["48"] for size in (16, 32, 48)
+    }
+    if target == "chrome":
+        manifest["minimum_chrome_version"] = "148"
+    elif target == "firefox":
+        worker = manifest["background"].pop("service_worker")
+        manifest["background"]["scripts"] = [worker]
+        manifest["browser_specific_settings"] = {
+            "gecko": {"id": "game-check@therenard", "strict_min_version": "140.0"}
+        }
+    return {**payload, "manifest.json": (json.dumps(manifest, indent=2) + "\n").encode()}
+
+
 def build(archive, payload):
     if archive.resolve().is_relative_to(EXTENSION):
         raise ValueError("Write the archive outside the extension folder.")
@@ -96,13 +114,14 @@ def verify(archive, payload):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
+    parser.add_argument("--target", choices=("safari", "chrome", "firefox"), default="safari")
     parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
     try:
-        payload = checked_files()
+        payload = for_browser(checked_files(), args.target)
         if not args.verify_only:
             build(args.archive, payload)
         verify(args.archive, payload)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Package check failed: {error}\n")
-    print(f"Verified {args.archive} ({len(payload)} files).")
+    print(f"Verified {args.target} archive {args.archive} ({len(payload)} files).")

@@ -9,7 +9,7 @@
     "message": "Check unavailable. Try again from the Game Check popup."
   },
   "bannerNetwork": {
-    "message": "Could not reach GameNative. Check website access in Safari."
+    "message": "Could not reach GameNative. Check website access in your browser."
   },
   "bannerUnknown": {
     "message": "No exact match on GameNative. You can edit the title in the popup."
@@ -102,7 +102,7 @@
     "message": "Unexpected search response"
   },
   "localLibraries": {
-    "message": "Imported libraries are stored in Safari. Import again to refresh them."
+    "message": "Imported libraries are stored in this browser. Import again to refresh them."
   },
   "manualImport": {
     "message": "Manual import"
@@ -159,7 +159,7 @@
     "message": "Steam did not return your library. Check your SteamID and game details privacy."
   },
   "steamNetwork": {
-    "message": "Could not reach Steam or the key was rejected. Check website access in Safari."
+    "message": "Could not reach Steam or the key was rejected. Check website access in your browser."
   },
   "titleExample": {
     "message": "e.g. For The King"

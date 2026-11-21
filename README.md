@@ -1,14 +1,14 @@
-# Game Check per Safari
+# Game Check
 
 ![Anteprima in inglese del riquadro di Game Check su For The King](docs/game-check-banner.png)
 
 *Anteprima illustrativa. Lo stato delle librerie nell’immagine è dimostrativo.*
 
-Estensione per macOS. Sulle pagine di gioco riconosciute, Game Check inserisce in cima un riquadro richiudibile con lo stato delle librerie, gli FPS riportati e il dettaglio dei dispositivi. Il riquadro appare sui domini autorizzati in Safari. La verifica automatica invia a GameNative il titolo rilevato. Le liste complete dei giochi restano locali.
+Estensione per Safari su macOS, Chrome e Firefox. Sulle pagine di gioco riconosciute, Game Check inserisce in cima un riquadro richiudibile con lo stato delle librerie, gli FPS riportati e il dettaglio dei dispositivi. Il riquadro appare sui domini autorizzati in Safari. La verifica automatica invia a GameNative il titolo rilevato. Le liste complete dei giochi restano locali.
 
 Apri Game Check dalla barra di Safari sulla pagina di un gioco. Il popup rileva il titolo e mostra la collezione importata e i report GameNative per Adreno 830. Puoi cambiare il titolo e ripetere la verifica. Il rilevamento usa intestazioni e metadati della pagina, quindi su una recensione, una pagina con più giochi o una localizzazione diversa può servire una correzione.
 
-L’interfaccia segue la lingua di Safari. È disponibile in italiano e inglese, con l’inglese come predefinito per le altre lingue. Le note dei report restano nella lingua originale.
+L’interfaccia segue la lingua del browser. È disponibile in italiano e inglese, con l’inglese come predefinito per le altre lingue. Le note dei report restano nella lingua originale.
 
 ## Prova in Safari
 
@@ -18,6 +18,13 @@ L’interfaccia segue la lingua di Safari. È disponibile in italiano e inglese,
 4. Per configurare le librerie, espandi **Configura librerie**. La ricerca di compatibilità funziona anche senza importarle.
 
 Safari può rimuovere l’estensione temporanea dopo 24 ore o alla chiusura dell’app. [Documentazione Apple](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
+
+## Prova in Chrome o Firefox
+
+- **Chrome 148 o successivo**. Estrai `Game-Check-Chrome.zip`. In `chrome://extensions` attiva **Modalità sviluppatore**, seleziona **Carica estensione non pacchettizzata** e scegli la cartella che contiene `manifest.json`.
+- **Firefox 140 o successivo**. In `about:debugging#/runtime/this-firefox` seleziona **Carica componente aggiuntivo temporaneo** e scegli `Game-Check-Firefox.zip`. Firefox rimuove l’estensione temporanea al riavvio.
+
+Apri o ricarica una pagina di gioco autorizzata per vedere il riquadro. Ogni browser ha le proprie librerie importate. Questi ZIP sono pacchetti di sviluppo.
 
 ## Librerie
 
@@ -36,14 +43,16 @@ Per **For The King** sono stati osservati 13 report Adreno 830. I valori positiv
 
 Il codice e le icone di Game Check sono distribuiti con licenza [MIT](LICENSE). Lo ZIP include la licenza. I servizi e i marchi citati mantengono le proprie condizioni.
 
-Per ricreare lo ZIP dai sorgenti con Python 3 e Node.js:
+Per ricreare i pacchetti dai sorgenti con Python 3 e Node.js:
 
 ```sh
-python3 scripts/check-package.py Game-Check-Safari.zip
+python3 scripts/check-package.py --target safari Game-Check-Safari.zip
+python3 scripts/check-package.py --target chrome Game-Check-Chrome.zip
+python3 scripts/check-package.py --target firefox Game-Check-Firefox.zip
 ```
 
 Con `--verify-only`, lo stesso comando controlla che uno ZIP esistente contenga esattamente i file previsti e che il contenuto corrisponda ai sorgenti. Il controllo segnala anche variazioni dei permessi, sintassi JavaScript non valida e alcuni costrutti che richiedono revisione, come `eval` e assegnazioni a `innerHTML`.
 
-Il workflow [Package and security checks](.github/workflows/security.yml) esegue Gitleaks sulla cronologia Git e ClamAV sul sorgente dell’estensione e sullo ZIP ricostruito. Gli scanner sono gratuiti e girano sul runner di GitHub Actions. ClamAV scarica le firme dal proprio servizio senza inviare il pacchetto a un portale pubblico. L’esecuzione su repository privati usa la quota Actions del tuo piano. Questi controlli possono individuare segreti e malware noto, ma da soli non certificano la sicurezza del codice.
+Il workflow [Package and security checks](.github/workflows/security.yml) esegue Gitleaks sulla cronologia Git e ClamAV sul sorgente dell’estensione e sugli ZIP ricostruiti. Gli scanner sono gratuiti e girano sul runner di GitHub Actions. ClamAV scarica le firme dal proprio servizio senza inviare il pacchetto a un portale pubblico. L’esecuzione su repository privati usa la quota Actions del tuo piano. Questi controlli possono individuare segreti e malware noto, ma da soli non certificano la sicurezza del codice.
 
-L’estensione contatta GameNative con il titolo rilevato, Steam con SteamID e chiave durante l’importazione, e GOG dalla scheda autenticata durante l’importazione. Le liste importate restano nella memoria locale dell’estensione. L’estensione non include dipendenze JavaScript esterne.
+L’estensione contatta GameNative con il titolo rilevato, Steam con SteamID e chiave durante l’importazione, e GOG dalla scheda autenticata durante l’importazione. Le liste importate restano nella memoria locale dell’estensione, separata per ogni browser. L’estensione non include dipendenze JavaScript esterne.

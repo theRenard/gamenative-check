@@ -9,7 +9,7 @@
     "message": "Verifica non disponibile. Riprova dal popup Game Check."
   },
   "bannerNetwork": {
-    "message": "GameNative non raggiungibile. Controlla il permesso del sito in Safari."
+    "message": "GameNative non raggiungibile. Controlla il permesso del sito nel browser."
   },
   "bannerUnknown": {
     "message": "Nessuna corrispondenza univoca su GameNative. Puoi correggere il titolo nel popup."
@@ -102,7 +102,7 @@
     "message": "Formato ricerca non riconosciuto"
   },
   "localLibraries": {
-    "message": "Le librerie importate sono salvate in Safari. Ripeti l’importazione per aggiornarle."
+    "message": "Le librerie importate sono salvate in questo browser. Ripeti l’importazione per aggiornarle."
   },
   "manualImport": {
     "message": "Importazione manuale"
@@ -159,7 +159,7 @@
     "message": "Steam non ha restituito la libreria. Verifica SteamID e visibilità dei dettagli giochi."
   },
   "steamNetwork": {
-    "message": "Steam non raggiungibile o chiave rifiutata. Verifica anche il permesso del sito in Safari."
+    "message": "Steam non raggiungibile o chiave rifiutata. Verifica anche il permesso del sito nel browser."
   },
   "titleExample": {
     "message": "Es. For The King"
