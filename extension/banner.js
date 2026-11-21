@@ -3,6 +3,7 @@
   const ownerAttribute = "data-game-check-banner-owner";
   let ownsBanner = false;
   let host;
+  let correction;
   let shown;
   let closed;
   let timer;
@@ -112,7 +113,7 @@
   }
 
   async function update(force = false) {
-    const game = globalThis.inspectGamePage(true);
+    const game = correction?.url === location.href ? correction.game : globalThis.inspectGamePage(true);
     if (!game?.title) {
       shown = undefined;
       host?.remove();
@@ -158,6 +159,20 @@
     observedUrl = location.href;
     schedule();
   }, 750);
+  browser.runtime.onMessage.addListener((message, sender, respond) => {
+    if (message?.url !== location.href) return;
+    if (message.type === "game-check-get-corrected-title") {
+      respond(correction?.url === location.href ? correction.game : null);
+      return;
+    }
+    if (message.type !== "game-check-correct-title" ||
+        typeof message.title !== "string" || !message.title.trim() || message.title.length > 200) return;
+    const steamId = /^\d+$/.test(message.steamId ?? "") ? message.steamId : null;
+    correction = { url: location.href, game: { title: message.title, steamId } };
+    closed = undefined;
+    update();
+    respond(true);
+  });
   browser.storage.onChanged.addListener((changes, area) => {
     if (area === "local" && ["steam", "gog", "soc"].some(key => key in changes)) update(true);
   });

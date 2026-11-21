@@ -15,6 +15,7 @@ for (const profile of socProfiles) {
 const status = get("status");
 const reports = get("reports");
 let pageGame;
+let pageTab;
 let currentSearch = 0;
 
 function element(tag, label) {
@@ -80,7 +81,7 @@ try {
   }
 }
 
-async function check() {
+async function check({ syncBanner = false } = {}) {
   const title = titleInput.value.trim();
   if (!normalize(title)) return;
   const searchId = ++currentSearch;
@@ -109,11 +110,17 @@ async function check() {
       if (!result.matches.length) {
         for (const guess of result.suggestions) {
           const button = element("button", guess.name);
-          button.addEventListener("click", () => { titleInput.value = guess.name; check(); });
+          button.addEventListener("click", () => { titleInput.value = guess.name; check({ syncBanner: true }); });
           reports.append(button);
         }
       }
       return;
+    }
+    if (syncBanner && pageTab?.url) {
+      // The service page might not permit the content script. Keep the popup result usable.
+      api.tabs.sendMessage(pageTab.id, {
+        type: "game-check-correct-title", url: pageTab.url, title, steamId
+      }).catch(() => {});
     }
     if (!result.runs.length) { status.textContent = t("noReports", profile.gpu); return; }
     const summary = summarizeFps(result.runs);
@@ -146,7 +153,7 @@ async function sync(button, action) {
   finally { button.disabled = false; }
 }
 
-get("search").addEventListener("submit", event => { event.preventDefault(); check(); });
+get("search").addEventListener("submit", event => { event.preventDefault(); check({ syncBanner: true }); });
 get("steam").addEventListener("submit", event => {
   event.preventDefault();
   sync(event.submitter, async () => {
@@ -204,10 +211,14 @@ try {
 
 try {
   const tab = await activeTab();
+  pageTab = tab;
   const [{ result }] = await api.scripting.executeScript({ target: { tabId: tab.id }, func: globalThis.inspectGamePage });
   if (result?.title && !titleInput.value) {
     pageGame = result;
-    titleInput.value = result.title;
+    const corrected = await api.tabs.sendMessage(tab.id, {
+      type: "game-check-get-corrected-title", url: tab.url
+    }).catch(() => null);
+    if (!titleInput.value) titleInput.value = corrected?.title ?? result.title;
     get("source").textContent = t("detected");
     if (!tab.url?.startsWith("https://www.gog.com/account")) check();
     else {
