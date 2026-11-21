@@ -10,11 +10,13 @@
   --button: light-dark(#34533e, #bbd38f);
   --button-ink: light-dark(#fffaf0, #182715);
   --focus: light-dark(#1d5d40, #d6ed9c);
+  background-color: #eee7d6;
+  background-color: var(--shell);
 }
 
 body {
+  /* Safari measures the document to size the popover. */
   width: 390px;
-  max-width: 100vw;
   margin: 0;
   background: var(--shell);
   color: var(--ink);
