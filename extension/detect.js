@@ -17,8 +17,7 @@ globalThis.inspectGamePage = function inspectGamePage(onlyGame = false) {
   const ownSteam = url.hostname === "store.steampowered.com" && url.pathname.match(/^\/app\/(\d+)/)?.[1];
   const paths = {
     "www.fanatical.com": /^\/[a-z-]+\/game\/[^/]+/i,
-    "www.gog.com": /^\/(?:[a-z-]+\/)?game\/[^/]+/i,
-    "store.epicgames.com": /^\/(?:[a-z-]+\/)?p\/[^/]+/i
+    "www.gog.com": /^\/(?:[a-z-]+\/)?game\/[^/]+/i
   };
   const storeGame = ownSteam || paths[url.hostname]?.test(url.pathname);
   const schemaTitle = names.find(Boolean);

@@ -119,7 +119,7 @@
     schedule();
   }, 750);
   browser.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && ["steam", "gog", "epic", "soc"].some(key => key in changes)) update(true);
+    if (area === "local" && ["steam", "gog", "soc"].some(key => key in changes)) update(true);
   });
   update();
 })();

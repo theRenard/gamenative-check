@@ -1,4 +1,4 @@
-export const stores = { steam: "Steam", gog: "GOG", epic: "Epic Games Store" };
+export const stores = { steam: "Steam", gog: "GOG" };
 export const socProfiles = [
   { id: "8-elite", name: "Snapdragon 8 Elite", gpu: "Adreno 830" },
   { id: "8-elite-gen-5", name: "Snapdragon 8 Elite Gen 5", gpu: "Adreno 840" },
