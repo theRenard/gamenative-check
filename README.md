@@ -1,8 +1,14 @@
 # Game Check per Safari
 
+![Anteprima in inglese del riquadro di Game Check su For The King](docs/game-check-banner.png)
+
+*Anteprima illustrativa. Lo stato delle librerie nell’immagine è dimostrativo.*
+
 Estensione per macOS. Sulle pagine di gioco riconosciute, Game Check inserisce in cima un riquadro richiudibile con lo stato delle librerie, gli FPS riportati e il dettaglio dei dispositivi. Il riquadro appare sui domini autorizzati in Safari. La verifica automatica invia a GameNative il titolo rilevato. Le liste complete dei giochi restano locali.
 
 Apri Game Check dalla barra di Safari sulla pagina di un gioco. Il popup rileva il titolo e mostra la collezione importata e i report GameNative per Adreno 830. Puoi cambiare il titolo e ripetere la verifica. Il rilevamento usa intestazioni e metadati della pagina, quindi su una recensione, una pagina con più giochi o una localizzazione diversa può servire una correzione.
+
+L’interfaccia segue la lingua di Safari. È disponibile in italiano e inglese, con l’inglese come predefinito per le altre lingue. Le note dei report restano nella lingua originale.
 
 ## Prova in Safari
 

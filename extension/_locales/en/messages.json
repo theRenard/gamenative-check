@@ -1,0 +1,182 @@
+{
+  "absent": {
+    "message": "Not in your library"
+  },
+  "apiKey": {
+    "message": "API key"
+  },
+  "bannerError": {
+    "message": "Check unavailable. Try again from the Game Check popup."
+  },
+  "bannerNetwork": {
+    "message": "Could not reach GameNative. Check website access in Safari."
+  },
+  "bannerUnknown": {
+    "message": "No exact match on GameNative. You can edit the title in the popup."
+  },
+  "checkError": {
+    "message": "Could not complete the check. $1"
+  },
+  "checking": {
+    "message": "Checking libraries and reports…"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "collection": {
+    "message": "Library"
+  },
+  "configure": {
+    "message": "Configure libraries"
+  },
+  "countOf": {
+    "message": "$1 of $2"
+  },
+  "description": {
+    "message": "Check your PC game libraries and GameNative reports for Adreno 830."
+  },
+  "detected": {
+    "message": "Title detected from the tab. You can edit it."
+  },
+  "detecting": {
+    "message": "Detecting the page…"
+  },
+  "devices": {
+    "message": "Devices and performance"
+  },
+  "enterTitle": {
+    "message": "Enter a title to find reports."
+  },
+  "fpsRange": {
+    "message": "$1 FPS reported"
+  },
+  "fpsSamples": {
+    "message": "$1–$2 FPS reported ($3 samples)"
+  },
+  "gameNativeReports": {
+    "message": "GameNative reports"
+  },
+  "gameTitle": {
+    "message": "Game title"
+  },
+  "gogChanged": {
+    "message": "The library changed. Try again."
+  },
+  "gogError": {
+    "message": "Could not import the GOG library."
+  },
+  "gogFormat": {
+    "message": "Unexpected GOG library response."
+  },
+  "gogHelp": {
+    "message": "Sign in to your GOG account. From that tab, open Game Check and select Import from GOG."
+  },
+  "gogIncomplete": {
+    "message": "GOG returned an incomplete list. Try again."
+  },
+  "gogLimit": {
+    "message": "The library exceeds the import limit."
+  },
+  "gogLogin": {
+    "message": "Sign in to GOG and try again."
+  },
+  "gogTab": {
+    "message": "Open your GOG account page, then open the extension from that tab."
+  },
+  "httpError": {
+    "message": "HTTP response $1"
+  },
+  "importGog": {
+    "message": "Import from GOG"
+  },
+  "importSteam": {
+    "message": "Import from Steam"
+  },
+  "importing": {
+    "message": "Importing…"
+  },
+  "invalidReports": {
+    "message": "Unexpected report response"
+  },
+  "invalidSearch": {
+    "message": "Unexpected search response"
+  },
+  "localLibraries": {
+    "message": "Imported libraries are stored in Safari. Import again to refresh them."
+  },
+  "manualImport": {
+    "message": "Manual import"
+  },
+  "missingFps": {
+    "message": "FPS not reported"
+  },
+  "multipleGames": {
+    "message": "More than one game has this title. Open GameNative to choose."
+  },
+  "needTitle": {
+    "message": "Enter at least one title."
+  },
+  "noGame": {
+    "message": "No matching game on GameNative."
+  },
+  "noReports": {
+    "message": "No reports for Adreno 830."
+  },
+  "onePerLine": {
+    "message": "One title per line"
+  },
+  "openGameNative": {
+    "message": "Open GameNative"
+  },
+  "owned": {
+    "message": "In your library"
+  },
+  "replacesList": {
+    "message": "Replaces the saved list for the selected store."
+  },
+  "reportCount": {
+    "message": "$1 reports"
+  },
+  "reportOne": {
+    "message": "1 report"
+  },
+  "saveList": {
+    "message": "Save list"
+  },
+  "saved": {
+    "message": "$1 · $2 titles saved"
+  },
+  "searching": {
+    "message": "Searching GameNative…"
+  },
+  "steamKey": {
+    "message": "Steam Web API key"
+  },
+  "steamKeyHelp": {
+    "message": "The key is sent only to Steam for this request. Your game details must be visible to the API."
+  },
+  "steamLibrary": {
+    "message": "Steam did not return your library. Check your SteamID and game details privacy."
+  },
+  "steamNetwork": {
+    "message": "Could not reach Steam or the key was rejected. Check website access in Safari."
+  },
+  "titleExample": {
+    "message": "e.g. For The King"
+  },
+  "unconfigured": {
+    "message": "Not configured"
+  },
+  "unknownDevice": {
+    "message": "Unknown device"
+  },
+  "unreadableTab": {
+    "message": "Could not read the tab. Enter the title manually."
+  },
+  "updated": {
+    "message": "Updated $1"
+  },
+  "verify": {
+    "message": "Check"
+  }
+}

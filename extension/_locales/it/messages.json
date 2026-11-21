@@ -1,0 +1,182 @@
+{
+  "absent": {
+    "message": "Assente dalla lista"
+  },
+  "apiKey": {
+    "message": "Chiave API"
+  },
+  "bannerError": {
+    "message": "Verifica non disponibile. Riprova dal popup Game Check."
+  },
+  "bannerNetwork": {
+    "message": "GameNative non raggiungibile. Controlla il permesso del sito in Safari."
+  },
+  "bannerUnknown": {
+    "message": "Nessuna corrispondenza univoca su GameNative. Puoi correggere il titolo nel popup."
+  },
+  "checkError": {
+    "message": "Verifica incompleta. $1"
+  },
+  "checking": {
+    "message": "Verifica delle librerie e dei report…"
+  },
+  "close": {
+    "message": "Chiudi"
+  },
+  "collection": {
+    "message": "Collezione"
+  },
+  "configure": {
+    "message": "Configura librerie"
+  },
+  "countOf": {
+    "message": "$1 di $2"
+  },
+  "description": {
+    "message": "Controlla la tua collezione PC e i report GameNative per Adreno 830."
+  },
+  "detected": {
+    "message": "Titolo rilevato dalla scheda. Puoi correggerlo."
+  },
+  "detecting": {
+    "message": "Rilevamento della pagina…"
+  },
+  "devices": {
+    "message": "Dispositivi e prestazioni"
+  },
+  "enterTitle": {
+    "message": "Inserisci un titolo per cercare i report."
+  },
+  "fpsRange": {
+    "message": "$1 FPS riportati"
+  },
+  "fpsSamples": {
+    "message": "$1–$2 FPS riportati ($3 misurazioni)"
+  },
+  "gameNativeReports": {
+    "message": "Report GameNative"
+  },
+  "gameTitle": {
+    "message": "Titolo del gioco"
+  },
+  "gogChanged": {
+    "message": "La libreria è cambiata. Riprova."
+  },
+  "gogError": {
+    "message": "Importazione GOG non riuscita."
+  },
+  "gogFormat": {
+    "message": "Formato libreria GOG non riconosciuto."
+  },
+  "gogHelp": {
+    "message": "Accedi al tuo account GOG. Da quella scheda, riapri Game Check e premi Importa da GOG."
+  },
+  "gogIncomplete": {
+    "message": "GOG ha restituito una lista incompleta. Riprova."
+  },
+  "gogLimit": {
+    "message": "La libreria supera il limite di importazione."
+  },
+  "gogLogin": {
+    "message": "Accedi a GOG e riprova."
+  },
+  "gogTab": {
+    "message": "Apri la pagina del tuo account GOG e riapri l’estensione dalla stessa scheda."
+  },
+  "httpError": {
+    "message": "Risposta HTTP $1"
+  },
+  "importGog": {
+    "message": "Importa da GOG"
+  },
+  "importSteam": {
+    "message": "Importa da Steam"
+  },
+  "importing": {
+    "message": "Importazione in corso…"
+  },
+  "invalidReports": {
+    "message": "Formato report non riconosciuto"
+  },
+  "invalidSearch": {
+    "message": "Formato ricerca non riconosciuto"
+  },
+  "localLibraries": {
+    "message": "Le librerie importate sono salvate in Safari. Ripeti l’importazione per aggiornarle."
+  },
+  "manualImport": {
+    "message": "Importazione manuale"
+  },
+  "missingFps": {
+    "message": "FPS non indicati"
+  },
+  "multipleGames": {
+    "message": "Più giochi con questo titolo. Apri GameNative per scegliere."
+  },
+  "needTitle": {
+    "message": "Inserisci almeno un titolo."
+  },
+  "noGame": {
+    "message": "Nessun titolo corrispondente su GameNative."
+  },
+  "noReports": {
+    "message": "Nessun report per Adreno 830."
+  },
+  "onePerLine": {
+    "message": "Un titolo per riga"
+  },
+  "openGameNative": {
+    "message": "Apri GameNative"
+  },
+  "owned": {
+    "message": "In collezione"
+  },
+  "replacesList": {
+    "message": "Sostituisce la lista salvata per lo store selezionato."
+  },
+  "reportCount": {
+    "message": "$1 report"
+  },
+  "reportOne": {
+    "message": "1 report"
+  },
+  "saveList": {
+    "message": "Salva lista"
+  },
+  "saved": {
+    "message": "$1 · $2 titoli salvati"
+  },
+  "searching": {
+    "message": "Ricerca su GameNative…"
+  },
+  "steamKey": {
+    "message": "Chiave Steam Web API"
+  },
+  "steamKeyHelp": {
+    "message": "La chiave viene inviata solo a Steam per questa richiesta. I dettagli dei giochi devono essere visibili all’API."
+  },
+  "steamLibrary": {
+    "message": "Steam non ha restituito la libreria. Verifica SteamID e visibilità dei dettagli giochi."
+  },
+  "steamNetwork": {
+    "message": "Steam non raggiungibile o chiave rifiutata. Verifica anche il permesso del sito in Safari."
+  },
+  "titleExample": {
+    "message": "Es. For The King"
+  },
+  "unconfigured": {
+    "message": "Da configurare"
+  },
+  "unknownDevice": {
+    "message": "Dispositivo sconosciuto"
+  },
+  "unreadableTab": {
+    "message": "La scheda non è leggibile. Puoi inserire il titolo a mano."
+  },
+  "updated": {
+    "message": "Aggiornata il $1"
+  },
+  "verify": {
+    "message": "Verifica"
+  }
+}

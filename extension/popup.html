@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game Check</title>
@@ -7,38 +7,39 @@
 <main>
 <header><strong>Game Check</strong><span>Adreno 830</span></header>
 <form id="search">
-  <label for="title">Titolo del gioco</label>
-  <div class="line"><input id="title" required maxlength="200" placeholder="Es. For The King"><button>Verifica</button></div>
+  <label for="title" data-i18n="gameTitle">Game title</label>
+  <div class="line"><input id="title" required maxlength="200" placeholder="e.g. For The King" data-i18n-placeholder="titleExample"><button data-i18n="verify">Check</button></div>
 </form>
 <p id="source" class="muted"></p>
-<section><h2>Collezione</h2><ul id="ownership"></ul></section>
+<section><h2 data-i18n="collection">Library</h2><ul id="ownership"></ul></section>
 <section>
-  <h2>Report GameNative</h2>
-  <p id="status" role="status">Rilevamento della pagina…</p>
+  <h2 data-i18n="gameNativeReports">GameNative reports</h2>
+  <p id="status" role="status" data-i18n="detecting">Detecting the page…</p>
   <div id="reports"></div>
-  <a href="https://gamenative.app/compatibility/" target="_blank" rel="noopener noreferrer">Apri GameNative</a>
+  <a href="https://gamenative.app/compatibility/" target="_blank" rel="noopener noreferrer" data-i18n="openGameNative">Open GameNative</a>
 </section>
 <details id="settings">
-  <summary>Configura librerie</summary>
-  <p>Le librerie importate sono salvate in Safari. Ripeti l’importazione per aggiornarle.</p>
+  <summary data-i18n="configure">Configure libraries</summary>
+  <p data-i18n="localLibraries">Imported libraries are stored in Safari. Import again to refresh them.</p>
   <form id="steam">
     <h3>Steam</h3>
     <label for="steam-id">SteamID64</label><input id="steam-id" pattern="[0-9]{17}" inputmode="numeric" required>
-    <label for="steam-key">Chiave Steam Web API</label><input id="steam-key" type="password" autocomplete="off" required>
-    <p class="muted">La chiave viene inviata solo a Steam per questa richiesta. I dettagli dei giochi devono essere visibili all’API.</p>
-    <button>Importa da Steam</button>
-    <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer">Chiave API</a>
+    <label for="steam-key" data-i18n="steamKey">Steam Web API key</label><input id="steam-key" type="password" autocomplete="off" required>
+    <p class="muted" data-i18n="steamKeyHelp">The key is sent only to Steam for this request. Your game details must be visible to the API.</p>
+    <button data-i18n="importSteam">Import from Steam</button>
+    <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer" data-i18n="apiKey">API key</a>
   </form>
   <h3>GOG</h3>
-  <p>Accedi a <a href="https://www.gog.com/account" target="_blank" rel="noopener noreferrer">GOG</a>, riapri Game Check da quella scheda e premi Importa.</p>
-  <button id="gog">Importa da GOG</button>
+  <p data-i18n="gogHelp">Sign in to your GOG account. From that tab, open Game Check and select Import from GOG.</p>
+  <a href="https://www.gog.com/account" target="_blank" rel="noopener noreferrer">GOG</a>
+  <button id="gog" data-i18n="importGog">Import from GOG</button>
   <form id="manual">
-    <h3>Importazione manuale</h3>
+    <h3 data-i18n="manualImport">Manual import</h3>
     <label for="store">Store</label>
     <select id="store"><option value="steam">Steam</option><option value="gog">GOG</option><option value="epic">Epic Games Store</option></select>
-    <label for="titles">Un titolo per riga</label><textarea id="titles" rows="3" required></textarea>
-    <p class="muted">Sostituisce la lista salvata per lo store selezionato.</p>
-    <button>Salva lista</button>
+    <label for="titles" data-i18n="onePerLine">One title per line</label><textarea id="titles" rows="3" required></textarea>
+    <p class="muted" data-i18n="replacesList">Replaces the saved list for the selected store.</p>
+    <button data-i18n="saveList">Save list</button>
   </form>
   <p id="sync" role="status"></p>
 </details>

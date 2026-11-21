@@ -1,4 +1,5 @@
 (() => {
+  const t = (key, ...args) => browser.i18n.getMessage(key, args.map(String));
   let host;
   let shown;
   let closed;
@@ -14,9 +15,9 @@
   function renderReports(section, reports) {
     if (reports.state !== "ok" || !reports.runs.length) {
       section.append(element("p", {
-        unknown: "Nessuna corrispondenza univoca su GameNative. Puoi correggere il titolo nel popup.",
-        error: "GameNative non raggiungibile. Controlla il permesso del sito in Safari."
-      }[reports.state] ?? "Nessun report per Adreno 830."));
+        unknown: t("bannerUnknown"),
+        error: t("bannerNetwork")
+      }[reports.state] ?? t("noReports")));
       return;
     }
     const { runs, total } = reports;
@@ -30,20 +31,20 @@
     }
     const overall = range(runs);
     const odinRange = range(runs.filter(odin));
-    const count = total > runs.length ? `${runs.length} di ${total}` : runs.length;
+    const count = total > runs.length ? t("countOf", runs.length, total) : runs.length;
     section.append(element("p", [
-      `${count} report`, overall ? `${overall} riportati` : "FPS non indicati", odinRange && `Odin 3: ${odinRange}`
+      count === 1 ? t("reportOne") : t("reportCount", count), overall ? t("fpsRange", overall.replace(/ FPS$/, "")) : t("missingFps"), odinRange && `Odin 3: ${odinRange}`
     ].filter(Boolean).join(" · ")));
 
     const details = element("details", "");
-    details.append(element("summary", "Dispositivi e prestazioni"));
+    details.append(element("summary", t("devices")));
     for (const run of [...runs].sort((a, b) => Number(odin(b)) - Number(odin(a)) || (b.fps > 0) - (a.fps > 0))) {
       const row = element("div", "");
       row.className = "report";
       const metadata = [run.store, run.version && `App ${run.version}`, run.rating != null && `${run.rating}/5`, run.resolution].filter(Boolean);
       row.append(
-        element("strong", run.model || "Dispositivo sconosciuto"),
-        element("span", run.fps > 0 ? `${Math.round(run.fps)} FPS` : "FPS non indicati"),
+        element("strong", run.model || t("unknownDevice")),
+        element("span", run.fps > 0 ? `${Math.round(run.fps)} FPS` : t("missingFps")),
         element("small", metadata.join(" · "))
       );
       if (run.notes) row.append(element("small", run.notes));
@@ -77,6 +78,7 @@
     `);
     const section = element("section", "");
     section.setAttribute("aria-label", "Game Check");
+    section.lang = browser.i18n.getUILanguage();
     const inner = element("div", "");
     inner.className = "inner";
     const header = element("header", "");
@@ -84,13 +86,13 @@
     link.href = "https://gamenative.app/compatibility/";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    const dismiss = element("button", "Chiudi");
+    const dismiss = element("button", t("close"));
     dismiss.type = "button";
     dismiss.addEventListener("click", () => { closed = shown; next.remove(); });
     header.append(element("h2", `${game.title} · Adreno 830`), link, dismiss);
     const body = element("div", "");
     body.setAttribute("aria-live", "polite");
-    body.append(element("p", "Verifica delle librerie e dei report…"));
+    body.append(element("p", t("checking")));
     inner.append(header, body);
     section.append(inner);
     root.adoptedStyleSheets = [css];
@@ -118,13 +120,13 @@
       if (!data || data.error) throw new Error();
       const list = element("ul", "");
       for (const { label, owned } of data.libraries) {
-        const status = owned === null ? "Da configurare" : owned ? "In collezione" : "Assente dalla lista";
+        const status = owned === null ? t("unconfigured") : owned ? t("owned") : t("absent");
         list.append(element("li", `${label}: ${status}`));
       }
       body.replaceChildren(list);
       renderReports(body, data.reports);
     } catch {
-      body.replaceChildren(element("p", "Verifica non disponibile. Riprova dal popup Game Check."));
+      body.replaceChildren(element("p", t("bannerError")));
     }
   }
 

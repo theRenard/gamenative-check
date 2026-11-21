@@ -42,6 +42,18 @@ def checked_files():
     if not {action["default_popup"], *scripts} <= SOURCE_FILES:
         raise ValueError("Unexpected manifest entry point.")
 
+    if manifest.get("default_locale") != "en":
+        raise ValueError("Unexpected default locale.")
+    catalogs = [f"_locales/{locale}/messages.json" for locale in ("en", "it")]
+    files.update(catalogs)
+    english, italian = [json.loads((EXTENSION / name).read_text()) for name in catalogs]
+    if set(english) != set(italian) or any(
+        sorted(re.findall(r"\$[1-9]", english[key]["message"]))
+        != sorted(re.findall(r"\$[1-9]", italian[key]["message"]))
+        for key in english
+    ):
+        raise ValueError("Translation keys or placeholders differ across locales.")
+
     paths = sorted(EXTENSION.rglob("*"))
     if any(path.is_symlink() for path in paths):
         raise ValueError("Symlinks are not allowed in the extension.")
