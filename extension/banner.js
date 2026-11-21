@@ -3,9 +3,10 @@
   const ownerAttribute = "data-game-check-banner-owner";
   let ownsBanner = false;
   let host;
-
+  let lookup = 0;
   let shown;
-  let closed;
+  const hostAttribute = "data-game-check-banner";
+  const dismissedPages = new Set();
   let timer;
   let observedUrl = location.href;
 
@@ -28,9 +29,15 @@
     section.append(element("p", label));
   }
 
-  function mount(game) {
+  function removeBanner() {
     host?.remove();
+    for (const duplicate of document.querySelectorAll(`[${hostAttribute}]`)) duplicate.remove();
+  }
+
+  function mount(game, pageKey) {
+    removeBanner();
     const next = element("div", "");
+    next.setAttribute(hostAttribute, "");
     next.style.setProperty("all", "initial", "important");
     next.style.setProperty("display", "block", "important");
     const root = next.attachShadow({ mode: "closed" });
@@ -93,7 +100,13 @@
     link.rel = "noopener noreferrer";
     const dismiss = element("button", t("close"));
     dismiss.type = "button";
-    dismiss.addEventListener("click", () => { closed = shown; next.remove(); });
+    dismiss.addEventListener("click", () => {
+      dismissedPages.add(pageKey);
+      ++lookup;
+      shown = undefined;
+      removeBanner();
+      browser.storage.local.set({ [globalThis.gameCheckDismissedKey(pageKey)]: true }).catch(() => {});
+    });
     const heading = element("h2", game.title);
     const actions = element("div", "");
     actions.className = "actions";
@@ -112,11 +125,19 @@
     return { body, heading };
   }
 
-  async function update(force = false) {
+  async function update(force = false, resolved) {
+    const request = ++lookup;
     const href = location.href;
     const pageKey = globalThis.gameCheckPageKey(href);
-    const { [pageKey]: saved } = await browser.storage.local.get(pageKey).catch(() => ({}));
-    if (href !== location.href) return;
+    const dismissedKey = globalThis.gameCheckDismissedKey(pageKey);
+    const settings = await browser.storage.local.get([pageKey, dismissedKey]).catch(() => ({}));
+    const saved = resolved ?? settings[pageKey];
+    if (request !== lookup || pageKey !== globalThis.gameCheckPageKey(location.href)) return;
+    if (settings[dismissedKey] || dismissedPages.has(pageKey)) {
+      shown = undefined;
+      host?.remove();
+      return;
+    }
     const game = saved ?? globalThis.inspectGamePage(true);
     if (!game?.title) {
       shown = undefined;
@@ -129,13 +150,13 @@
       document.documentElement.setAttribute(ownerAttribute, "");
       ownsBanner = true;
     }
-    const key = `${location.origin}${location.pathname}\n${game.title}`;
-    if (key === closed || (!force && key === shown && host?.isConnected)) return;
+    const key = `${pageKey}\n${game.title}`;
+    if (!force && key === shown && host?.isConnected) return;
     shown = key;
-    const { body, heading } = mount(game);
+    const { body, heading } = mount(game, pageKey);
     const currentHost = host;
     try {
-      const data = await browser.runtime.sendMessage({ type: "game-check-banner", title: game.title, steamId: game.steamId });
+      const data = await browser.runtime.sendMessage({ type: "game-check-banner", title: game.title, steamId: game.steamId, resolved: saved });
       if (host !== currentHost || !currentHost.isConnected) return;
       if (!data || data.error) throw new Error();
       heading.textContent = `${game.title} · ${data.profile.name} · ${data.profile.gpu}`;
@@ -163,11 +184,22 @@
     observedUrl = location.href;
     schedule();
   }, 750);
+  browser.runtime.onMessage.addListener(message => {
+    if (message?.type === "game-check-resolved" &&
+        message.pageKey === globalThis.gameCheckPageKey(location.href) &&
+        message.saved?.title) {
+      update(true, message.saved);
+    }
+  });
   browser.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
-    if ([globalThis.gameCheckPageKey(location.href), "steam", "gog", "soc"].some(key => key in changes)) {
+    const pageKey = globalThis.gameCheckPageKey(location.href);
+    const dismissedKey = globalThis.gameCheckDismissedKey(pageKey);
+    if (dismissedKey in changes) {
+      if (!changes[dismissedKey].newValue) dismissedPages.delete(pageKey);
       update(true);
-    }
+    } else if (pageKey in changes) update(true, changes[pageKey].newValue);
+    else if (["steam", "gog", "soc"].some(key => key in changes)) update(true);
   });
   update();
 })();

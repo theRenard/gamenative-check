@@ -164,6 +164,12 @@
   "searching": {
     "message": "Searching GameNative…"
   },
+  "showBanner": {
+    "message": "Show banner on this page"
+  },
+  "showBannerError": {
+    "message": "Could not restore the banner."
+  },
   "socHelp": {
     "message": "GameNative reports are filtered by the GPU associated with this SoC."
   },

@@ -16,6 +16,7 @@ const status = get("status");
 const reports = get("reports");
 let pageGame;
 let pageKey;
+let pageTabId;
 let currentSearch = 0;
 
 function element(tag, label) {
@@ -126,10 +127,13 @@ async function check({ refresh = false } = {}) {
       return;
     }
     if (!cached && pageKey) {
-      await api.storage.local.set({
-        [pageKey]: { title, steamId, profileId: profile.id, savedAt: Date.now(),
-          reports: { state: "ok", hasReports, summary } }
-      }).catch(() => {});
+      const saved = { title, steamId, profileId: profile.id, savedAt: Date.now(),
+        reports: { state: "ok", hasReports, summary } };
+      await api.storage.local.set({ [pageKey]: saved }).catch(() => {});
+      if (searchId === currentSearch && pageTabId != null) {
+        api.tabs.sendMessage(pageTabId, { type: "game-check-resolved", pageKey, saved })
+          .catch(() => {});
+      }
       if (searchId !== currentSearch) return;
     }
     if (!hasReports) { status.textContent = t("noReports", profile.gpu); return; }
@@ -220,19 +224,33 @@ try {
 
 try {
   const tab = await activeTab();
-  const [{ result }] = await api.scripting.executeScript({ target: { tabId: tab.id }, func: globalThis.inspectGamePage });
-  if (result?.title && !titleInput.value) {
-    pageGame = result;
-    if (result.href) pageKey = globalThis.gameCheckPageKey(result.href);
-    const saved = pageKey ? (await api.storage.local.get(pageKey).catch(() => ({})))[pageKey] : null;
-    if (!titleInput.value) titleInput.value = saved?.title ?? result.title;
-    get("source").textContent = t("detected");
-    if (!tab.url?.startsWith("https://www.gog.com/account")) check();
-    else {
-      titleInput.value = "";
-      get("settings").open = true;
-      status.textContent = t("enterTitle");
+  pageTabId = tab.id;
+  const [{ result } = {}] = await api.scripting
+    .executeScript({ target: { tabId: tab.id }, func: globalThis.inspectGamePage })
+    .catch(() => []);
+  pageGame = result;
+  const href = result?.href || tab.url;
+  if (href && /^https?:/.test(href)) pageKey = globalThis.gameCheckPageKey(href);
+  const dismissedKey = pageKey && globalThis.gameCheckDismissedKey(pageKey);
+  const pageSettings = pageKey ? await api.storage.local.get([pageKey, dismissedKey]).catch(() => ({})) : {};
+  const saved = pageSettings[pageKey];
+  const showBanner = get("show-banner");
+  showBanner.hidden = !pageSettings[dismissedKey];
+  showBanner.addEventListener("click", async () => {
+    try {
+      await api.storage.local.remove(dismissedKey);
+      showBanner.hidden = true;
+    } catch {
+      get("source").textContent = t("showBannerError");
     }
+  });
+  if (!titleInput.value) titleInput.value = saved?.title ?? result?.title ?? "";
+  get("source").textContent = result?.title ? t("detected") : t("unreadableTab");
+  if (href?.startsWith("https://www.gog.com/account")) {
+    titleInput.value = "";
+    get("settings").open = true;
+  } else if (titleInput.value) {
+    check();
   }
 } catch {
   get("source").textContent = t("unreadableTab");

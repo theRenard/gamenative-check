@@ -164,6 +164,12 @@
   "searching": {
     "message": "Ricerca su GameNative…"
   },
+  "showBanner": {
+    "message": "Mostra il riquadro su questa pagina"
+  },
+  "showBannerError": {
+    "message": "Impossibile ripristinare il riquadro."
+  },
   "socHelp": {
     "message": "I report GameNative sono filtrati in base alla GPU associata al SoC."
   },

@@ -1,6 +1,12 @@
 globalThis.gameCheckPageKey = function gameCheckPageKey(href) {
   const url = new URL(href);
+  const appId = url.hostname === "store.steampowered.com" && url.pathname.match(/^\/app\/(\d+)(?:\/|$)/)?.[1];
+  if (appId) return `game-check-result:${url.origin}/app/${appId}`;
   return `game-check-result:${url.origin}${url.pathname}${url.search}${url.hash}`;
+};
+
+globalThis.gameCheckDismissedKey = function gameCheckDismissedKey(pageKey) {
+  return pageKey.replace("game-check-result:", "game-check-dismissed:");
 };
 
 globalThis.inspectGamePage = function inspectGamePage(onlyGame = false) {

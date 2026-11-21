@@ -39,7 +39,9 @@ browser.runtime.onMessage.addListener((message, sender, respond) => {
         owned: library ? owns(library.games, title, id === "steam" ? steamId : null) : null
       };
     });
-    const reports = freshPageReports(settings[pageKey], profile, title) ?? await compatibility(title, profile);
+    const reports = freshPageReports(message.resolved, profile, title) ??
+      freshPageReports(settings[pageKey], profile, title) ??
+      await compatibility(title, profile);
     return { libraries, reports, profile };
   }).then(respond, () => respond({ error: true }));
   return true;
