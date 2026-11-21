@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Check</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+<header><strong>Game Check</strong><span>Adreno 830</span></header>
+<form id="search">
+  <label for="title">Titolo del gioco</label>
+  <div class="line"><input id="title" required maxlength="200" placeholder="Es. For The King"><button>Verifica</button></div>
+</form>
+<p id="source" class="muted"></p>
+<section><h2>Collezione</h2><ul id="ownership"></ul></section>
+<section>
+  <h2>Report GameNative</h2>
+  <p id="status" role="status">Rilevamento della pagina…</p>
+  <div id="reports"></div>
+  <a href="https://gamenative.app/compatibility/" target="_blank" rel="noopener noreferrer">Apri GameNative</a>
+</section>
+<details id="settings">
+  <summary>Configura librerie</summary>
+  <p>Le librerie importate sono salvate in Safari. Ripeti l’importazione per aggiornarle.</p>
+  <form id="steam">
+    <h3>Steam</h3>
+    <label for="steam-id">SteamID64</label><input id="steam-id" pattern="[0-9]{17}" inputmode="numeric" required>
+    <label for="steam-key">Chiave Steam Web API</label><input id="steam-key" type="password" autocomplete="off" required>
+    <p class="muted">La chiave viene inviata solo a Steam per questa richiesta. I dettagli dei giochi devono essere visibili all’API.</p>
+    <button>Importa da Steam</button>
+    <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer">Chiave API</a>
+  </form>
+  <h3>GOG</h3>
+  <p>Accedi a <a href="https://www.gog.com/account" target="_blank" rel="noopener noreferrer">GOG</a>, riapri Game Check da quella scheda e premi Importa.</p>
+  <button id="gog">Importa da GOG</button>
+  <form id="manual">
+    <h3>Importazione manuale</h3>
+    <label for="store">Store</label>
+    <select id="store"><option value="steam">Steam</option><option value="gog">GOG</option><option value="epic">Epic Games Store</option></select>
+    <label for="titles">Un titolo per riga</label><textarea id="titles" rows="3" required></textarea>
+    <p class="muted">Sostituisce la lista salvata per lo store selezionato.</p>
+    <button>Salva lista</button>
+  </form>
+  <p id="sync" role="status"></p>
+</details>
+</main>
+<script type="module" src="popup.mjs"></script>
+</html>

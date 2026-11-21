@@ -1,0 +1,61 @@
+export const stores = { steam: "Steam", gog: "GOG", epic: "Epic Games Store" };
+export const gpu = "Adreno (TM) 830";
+
+export function normalize(title) {
+  return String(title ?? "").replace(/[™®©]/g, "").normalize("NFKD").replace(/\p{M}/gu, "")
+   .toLowerCase().replace(/&/g, " and ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+export function owns(entries, title, id) {
+  return entries?.some(entry => id && entry.id ? String(entry.id) === String(id)
+    : normalize(entry.title) === normalize(title));
+}
+
+export async function getJSON(url, options = {}) {
+  const res = await fetch(url, { credentials: "omit", redirect: "error", signal: AbortSignal.timeout(15000), ...options });
+  if (!res.ok) throw new Error(`Risposta HTTP ${res.status}`);
+  return res.json();
+}
+
+export async function getGameNative(title) {
+  const base = "https://api.gamenative.app/api/";
+  const search = await getJSON(base + "games/search?" + new URLSearchParams({ q: title }));
+  if (!Array.isArray(search.games)) throw new Error("Formato ricerca non riconosciuto");
+  const matches = search.games.filter(game => normalize(game.name) === normalize(title));
+  if (matches.length !== 1) return { matches, suggestions: search.games.slice(0, 5) };
+  const game = matches[0];
+  const query = new URLSearchParams({ gameId: game.id, gpu, sort: "rating", dir: "desc", page: 0, limit: 200 });
+  const result = await getJSON(base + "compatibility?" + query);
+  if (!Array.isArray(result.runs)) throw new Error("Formato report non riconosciuto");
+  return { game, total: result.total, runs: result.runs.filter(run => normalize(run.device?.gpu) === normalize(gpu)) };
+}
+
+export async function importGog() {
+  const games = [];
+  try {
+    let lastPage;
+    for (let page = 1; page <= 250; page++) {
+      const response = await fetch(`/account/getFilteredProducts?mediaType=1&sortBy=title&page=${page}`, {
+        credentials: "same-origin", signal: AbortSignal.timeout(10000)
+      });
+      if (!response.ok || response.redirected) throw new Error("Accedi a GOG e riprova.");
+      const result = await response.json();
+      if (!Array.isArray(result.products) || !Number.isInteger(result.totalPages)) throw new Error("Formato libreria GOG non riconosciuto.");
+      lastPage ??= result.totalPages;
+      if (lastPage !== result.totalPages) throw new Error("La libreria è cambiata. Riprova.");
+      for (const product of result.products) {
+        if (typeof product.title === "string") games.push({ id: product.id, title: product.title });
+      }
+      if (page >= lastPage) {
+        if (Number.isInteger(result.totalProducts) && games.length !== result.totalProducts) {
+          throw new Error("GOG ha restituito una lista incompleta. Riprova.");
+        }
+        return { games };
+      }
+    }
+    throw new Error("La libreria supera il limite di importazione.");
+  } catch (error) {
+    return { error: error instanceof SyntaxError ? "Accedi a GOG e riprova." : error.message };
+  }
+}
