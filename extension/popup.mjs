@@ -93,7 +93,6 @@ get("steam").addEventListener("submit", event => {
   sync(event.submitter, async () => {
     const parameters = { steamid: get("steam-id").value, include_appinfo: true };
     const query = new URLSearchParams({ key: get("steam-key").value.trim(), input_json: JSON.stringify(parameters) });
-    get("steam-key").value = "";
     let data;
     try {
       data = await getJSON("https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?" + query, { credentials: "omit" });
