@@ -5,7 +5,7 @@
 <title>Game Check</title>
 <link rel="stylesheet" href="popup.css">
 <main>
-<header><strong>Game Check</strong></header>
+<header><img src="icons/icon-48.png" width="32" height="32" alt=""><h1>Game Check</h1></header>
 <label for="soc" data-i18n="socLabel">Phone or handheld SoC</label>
 <select id="soc" disabled></select>
 <p class="muted" data-i18n="socHelp">GameNative reports are filtered by the GPU associated with this SoC.</p>
@@ -14,6 +14,7 @@
   <div class="line"><input id="title" required maxlength="200" placeholder="e.g. For The King" data-i18n-placeholder="titleExample"><button data-i18n="verify">Check</button></div>
 </form>
 <p id="source" class="muted"></p>
+<div class="display">
 <section><h2 data-i18n="collection">Library</h2><ul id="ownership"></ul></section>
 <section>
   <h2 data-i18n="gameNativeReports">GameNative reports</h2>
@@ -21,9 +22,10 @@
   <div id="reports"></div>
   <a href="https://gamenative.app/compatibility/" target="_blank" rel="noopener noreferrer" data-i18n="openGameNative">Open GameNative</a>
 </section>
+</div>
 <details id="settings">
   <summary data-i18n="configure">Configure libraries</summary>
-  <p data-i18n="localLibraries">Imported libraries are stored in Safari. Import again to refresh them.</p>
+  <p data-i18n="localLibraries">Imported libraries are stored in this browser. Import again to refresh them.</p>
   <form id="steam">
     <h3>Steam</h3>
     <label for="steam-id">SteamID64</label><input id="steam-id" pattern="[0-9]{17}" inputmode="numeric" required>

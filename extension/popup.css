@@ -1,27 +1,82 @@
 :root {
   color-scheme: light dark;
   font: 14px/1.45 system-ui, sans-serif;
-  --line: light-dark(#dce2e7, #354151);
-  --muted: light-dark(#4a5a68, #a9bacb);
-  --accent: light-dark(#075c63, #71ded9);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --shell: light-dark(#eee7d6, #252b25);
+  --ink: light-dark(#23291f, #f3edda);
+  --muted: light-dark(#505749, #c0c6b6);
+  --edge: light-dark(#827d6a, #707869);
+  --input: light-dark(#faf5ea, #1d221c);
+  --button: light-dark(#34533e, #bbd38f);
+  --button-ink: light-dark(#fffaf0, #182715);
+  --focus: light-dark(#1d5d40, #d6ed9c);
 }
-body { width: 390px; margin: 0; background: light-dark(#f7fafb, #121b25); color: light-dark(#152630, #edf5fa); }
+
+body {
+  width: 390px;
+  max-width: 100vw;
+  margin: 0;
+  background: var(--shell);
+  color: var(--ink);
+}
+
 main { padding: 16px; }
-header, .line, li, article > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-header { margin-bottom: 14px; }
-header strong { font-size: 21px; letter-spacing: -.03em; }
-header span, .muted, small { color: var(--muted); font-size: 12px; }
-section, #settings { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
-h2 { font-size: 15px; margin: 0 0 6px; }
-h3 { font-size: 14px; margin-bottom: 6px; }
-p { margin: 5px 0 8px; }
-ul { padding: 0; margin: 0; list-style: none; }
-li { padding: 3px 0; }
-label { display: block; margin: 4px 0; font-size: 12px; }
-input, textarea, select, button { font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; box-sizing: border-box; }
-input, textarea, select { width: 100%; min-width: 0; }
-button { cursor: pointer; background: var(--accent); color: light-dark(white, #112126); font-weight: 650; }
-a { color: var(--accent); }
-summary { cursor: pointer; font-weight: 650; }
-article { border-top: 1px solid var(--line); padding: 7px 0; overflow-wrap: anywhere; }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+h1, h2, h3, label, button, summary { font-family: var(--mono); }
+h1 { margin: 0; font-size: 19px; letter-spacing: .05em; text-transform: uppercase; }
+h2 { margin: 0 0 7px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+h3 { margin: 12px 0 6px; font-size: 14px; }
+label { display: block; margin: 5px 0; font-size: 12px; font-weight: 650; }
+p { margin: 5px 0 8px; overflow-wrap: anywhere; }
+.muted { color: var(--muted); font-size: 12px; }
+p:empty, ul:empty { display: none; }
+
+.line { display: flex; gap: 8px; }
+.line input { flex: 1; }
+input, textarea, select, button {
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  font-size: inherit;
+}
+input, textarea, select { width: 100%; min-width: 0; background: var(--input); color: var(--ink); }
+button {
+  background: var(--button);
+  color: var(--button-ink);
+  font-weight: 700;
+  box-shadow: 0 2px var(--edge);
+  cursor: pointer;
+}
+button:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px var(--edge); }
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+a { color: light-dark(#23513c, #c7e29b); text-underline-offset: 3px; }
+
+.display {
+  margin-top: 14px;
+  padding: 11px 12px;
+  border: 3px solid light-dark(#4e5646, #788363);
+  border-radius: 7px;
+  background: #d6e5ad;
+  color: #23351f;
+  box-shadow: inset 0 2px #a4b77a;
+}
+.display section + section { border-top: 1px dashed #647449; margin-top: 9px; padding-top: 8px; }
+.display a { color: #294a26; }
+.display :focus-visible { outline-color: #294a26; }
+#status { font-family: var(--mono); font-weight: 600; }
+#ownership { padding: 0; margin: 0; list-style: none; }
+#ownership li { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 0; }
+#ownership strong { text-align: end; }
+#reports button { margin: 0 5px 7px 0; }
+
+#settings {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+}
+summary { cursor: pointer; font-weight: 700; }
 #manual button, #steam button { margin-top: 6px; }
