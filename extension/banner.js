@@ -137,7 +137,9 @@
       const list = element("ul", "");
       for (const { label, owned } of data.libraries) {
         const status = owned === null ? t("unconfigured") : owned ? t("owned") : t("absent");
-        list.append(element("li", `${label}: ${status}`));
+        const item = element("li", `${label}: `);
+        item.append(element(owned ? "strong" : "span", status));
+        list.append(item);
       }
       body.replaceChildren(list);
       renderReports(body, data.reports, data.profile);
