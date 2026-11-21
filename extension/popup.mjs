@@ -1,5 +1,5 @@
 import "./detect.js";
-import { stores, normalize, owns, getJSON, getGameNative, importGog, socProfile, socProfiles } from "./core.mjs";
+import { stores, normalize, owns, getJSON, getGameNative, importGog, socProfile, socProfiles, summarizeFps } from "./core.mjs";
 
 const api = browser;
 const t = (key, ...args) => api.i18n.getMessage(key, args.map(String));
@@ -58,28 +58,12 @@ async function check() {
       }
       return;
     }
-    const { runs, total } = result;
-    if (!runs.length) { status.textContent = t("noReports", profile.gpu); return; }
-    const fps = runs.map(run => Number(run.avgFps)).filter(value => Number.isFinite(value) && value > 0);
-    const range = fps.length
-      ? t("fpsSamples", Math.round(Math.min(...fps)), Math.round(Math.max(...fps)), fps.length)
-      : t("missingFps");
-    const count = total > runs.length ? t("countOf", runs.length, total) : runs.length;
-    const label = count === 1 ? t("reportOne") : t("reportCount", count);
-    status.textContent = `${label} · ${range}`;
-    const list = element("details", "");
-    list.append(element("summary", t("devices")));
-    for (const run of [...runs].sort((a, b) => Number(/odin\s*3/i.test(b.device.model)) - Number(/odin\s*3/i.test(a.device.model)) || (b.avgFps > 0) - (a.avgFps > 0))) {
-      const item = element("article", "");
-      const top = element("div", "");
-      top.append(element("strong", run.device.model || t("unknownDevice")), element("span", run.avgFps > 0 ? `${Math.round(run.avgFps)} FPS` : t("missingFps")));
-      const details = [stores[run.store] ?? run.store, run.appVersion && `App ${run.appVersion}`, run.rating != null && `${run.rating}/5`, run.configs?.screenSize].filter(Boolean);
-      item.append(top, element("small", details.join(" · ")));
-      if (run.notes) item.append(element("p", run.notes));
-      list.append(item);
-    }
-    list.open = true;
-    reports.append(list);
+    if (!result.runs.length) { status.textContent = t("noReports", profile.gpu); return; }
+    const summary = summarizeFps(result.runs);
+    if (!summary) status.textContent = t("missingFps");
+    else if (summary.measured === 1) status.textContent = t("fpsSingle", summary.fps);
+    else if (summary.recurring) status.textContent = t("fpsTypical", summary.fps, summary.count, summary.measured);
+    else status.textContent = t("fpsScattered", summary.fps, summary.measured);
   } catch (error) {
     if (searchId === currentSearch) status.textContent = t("checkError", error.message);
   }

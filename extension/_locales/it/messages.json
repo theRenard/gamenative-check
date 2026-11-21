@@ -29,9 +29,6 @@
   "configure": {
     "message": "Configura librerie"
   },
-  "countOf": {
-    "message": "$1 di $2"
-  },
   "description": {
     "message": "Controlla le librerie dei tuoi giochi PC e i report GameNative per il tuo dispositivo."
   },
@@ -41,17 +38,17 @@
   "detecting": {
     "message": "Rilevamento della pagina…"
   },
-  "devices": {
-    "message": "Dispositivi e prestazioni"
-  },
   "enterTitle": {
     "message": "Inserisci un titolo per cercare i report."
   },
-  "fpsRange": {
-    "message": "$1 FPS riportati"
+  "fpsScattered": {
+    "message": "$1 FPS di media su $2 misurazioni, senza una fascia ricorrente."
   },
-  "fpsSamples": {
-    "message": "$1–$2 FPS riportati ($3 misurazioni)"
+  "fpsSingle": {
+    "message": "$1 FPS riportati (una sola misurazione)."
+  },
+  "fpsTypical": {
+    "message": "Circa $1 FPS nella fascia più ricorrente ($2 su $3 misurazioni)."
   },
   "gameNativeReports": {
     "message": "Report GameNative"
@@ -134,12 +131,6 @@
   "replacesList": {
     "message": "Sostituisce la lista salvata per lo store selezionato."
   },
-  "reportCount": {
-    "message": "$1 report"
-  },
-  "reportOne": {
-    "message": "1 report"
-  },
   "saveList": {
     "message": "Salva lista"
   },
@@ -175,9 +166,6 @@
   },
   "unconfigured": {
     "message": "Da configurare"
-  },
-  "unknownDevice": {
-    "message": "Dispositivo sconosciuto"
   },
   "unreadableTab": {
     "message": "La scheda non è leggibile. Puoi inserire il titolo a mano."

@@ -41,6 +41,35 @@ export async function getGameNative(title, profile = socProfile()) {
   return { game, total: result.total, runs: result.runs.filter(run => normalize(run.device?.gpu) === normalize(gpu)) };
 }
 
+export function summarizeFps(runs) {
+  const values = runs.map(run => Number(run.avgFps))
+    .filter(fps => Number.isFinite(fps) && fps > 0)
+    .sort((a, b) => a - b);
+  if (!values.length) return null;
+
+  // Prefer the lowest band when equally many reports fit in multiple bands.
+  let start = 0;
+  let bestStart = 0;
+  let bestCount = 1;
+  for (let end = 0; end < values.length; end++) {
+    while (values[end] - values[start] > 10) start++;
+    const count = end - start + 1;
+    if (count > bestCount) {
+      bestStart = start;
+      bestCount = count;
+    }
+  }
+
+  const recurring = bestCount > 1;
+  const sample = recurring ? values.slice(bestStart, bestStart + bestCount) : values;
+  return {
+    fps: Math.round(sample.reduce((sum, fps) => sum + fps, 0) / sample.length),
+    count: sample.length,
+    measured: values.length,
+    recurring
+  };
+}
+
 export async function importGog() {
   const games = [];
   try {

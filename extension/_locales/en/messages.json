@@ -29,9 +29,6 @@
   "configure": {
     "message": "Configure libraries"
   },
-  "countOf": {
-    "message": "$1 of $2"
-  },
   "description": {
     "message": "Check your PC game libraries and GameNative reports for your device."
   },
@@ -41,17 +38,17 @@
   "detecting": {
     "message": "Detecting the page…"
   },
-  "devices": {
-    "message": "Devices and performance"
-  },
   "enterTitle": {
     "message": "Enter a title to find reports."
   },
-  "fpsRange": {
-    "message": "$1 FPS reported"
+  "fpsScattered": {
+    "message": "$1 FPS average across $2 measurements, with no recurring band."
   },
-  "fpsSamples": {
-    "message": "$1–$2 FPS reported ($3 samples)"
+  "fpsSingle": {
+    "message": "$1 FPS reported (one measurement)."
+  },
+  "fpsTypical": {
+    "message": "About $1 FPS in the most common band ($2 of $3 measurements)."
   },
   "gameNativeReports": {
     "message": "GameNative reports"
@@ -134,12 +131,6 @@
   "replacesList": {
     "message": "Replaces the saved list for the selected store."
   },
-  "reportCount": {
-    "message": "$1 reports"
-  },
-  "reportOne": {
-    "message": "1 report"
-  },
   "saveList": {
     "message": "Save list"
   },
@@ -175,9 +166,6 @@
   },
   "unconfigured": {
     "message": "Not configured"
-  },
-  "unknownDevice": {
-    "message": "Unknown device"
   },
   "unreadableTab": {
     "message": "Could not read the tab. Enter the title manually."

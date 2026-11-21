@@ -1,4 +1,4 @@
-import { stores, normalize, owns, getGameNative, socProfile } from "./core.mjs";
+import { stores, normalize, owns, getGameNative, socProfile, summarizeFps } from "./core.mjs";
 
 const cache = new Map();
 
@@ -11,12 +11,8 @@ async function compatibility(title, profile) {
     if (!value.game) return { state: "unknown" };
     return {
       state: "ok",
-      total: value.total,
-      runs: value.runs.map(run => ({
-        model: run.device.model, fps: Number(run.avgFps), rating: run.rating,
-        store: stores[run.store] ?? run.store, version: run.appVersion,
-        resolution: run.configs?.screenSize, notes: run.notes
-      }))
+      hasReports: value.runs.length > 0,
+      summary: summarizeFps(value.runs)
     };
   }).catch(() => {
     if (cache.get(key)?.result === result) cache.delete(key);

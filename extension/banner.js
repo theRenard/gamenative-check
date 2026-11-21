@@ -15,44 +15,16 @@
   }
 
   function renderReports(section, reports, profile) {
-    if (reports.state !== "ok" || !reports.runs.length) {
-      section.append(element("p", {
-        unknown: t("bannerUnknown"),
-        error: t("bannerNetwork")
-      }[reports.state] ?? t("noReports", profile.gpu)));
-      return;
-    }
-    const { runs, total } = reports;
-    const odin = run => /odin\s*3/i.test(run.model);
-    function range(reports) {
-      const fps = reports.map(run => run.fps).filter(fps => Number.isFinite(fps) && fps > 0).sort((a, b) => a - b);
-      if (!fps.length) return "";
-      const min = Math.round(fps[0]);
-      const max = Math.round(fps.at(-1));
-      return min === max ? `${min} FPS` : `${min}–${max} FPS`;
-    }
-    const overall = range(runs);
-    const odinRange = range(runs.filter(odin));
-    const count = total > runs.length ? t("countOf", runs.length, total) : runs.length;
-    section.append(element("p", [
-      count === 1 ? t("reportOne") : t("reportCount", count), overall ? t("fpsRange", overall.replace(/ FPS$/, "")) : t("missingFps"), odinRange && `Odin 3: ${odinRange}`
-    ].filter(Boolean).join(" · ")));
-
-    const details = element("details", "");
-    details.append(element("summary", t("devices")));
-    for (const run of [...runs].sort((a, b) => Number(odin(b)) - Number(odin(a)) || (b.fps > 0) - (a.fps > 0))) {
-      const row = element("div", "");
-      row.className = "report";
-      const metadata = [run.store, run.version && `App ${run.version}`, run.rating != null && `${run.rating}/5`, run.resolution].filter(Boolean);
-      row.append(
-        element("strong", run.model || t("unknownDevice")),
-        element("span", run.fps > 0 ? `${Math.round(run.fps)} FPS` : t("missingFps")),
-        element("small", metadata.join(" · "))
-      );
-      if (run.notes) row.append(element("small", run.notes));
-      details.append(row);
-    }
-    section.append(details);
+    const { state, hasReports, summary } = reports;
+    let label;
+    if (state === "unknown") label = t("bannerUnknown");
+    else if (state === "error") label = t("bannerNetwork");
+    else if (!hasReports) label = t("noReports", profile.gpu);
+    else if (!summary) label = t("missingFps");
+    else if (summary.measured === 1) label = t("fpsSingle", summary.fps);
+    else if (summary.recurring) label = t("fpsTypical", summary.fps, summary.count, summary.measured);
+    else label = t("fpsScattered", summary.fps, summary.measured);
+    section.append(element("p", label));
   }
 
   function mount(game) {
@@ -73,10 +45,6 @@
       a { color: light-dark(#075c63, #71ded9); }
       ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin: 6px 0; }
       p { margin: 4px 0; }
-      summary { cursor: pointer; font-weight: 650; }
-      .report { padding: 6px 0; border-top: 1px solid light-dark(#b7cbcd, #3e5863); overflow-wrap: anywhere; }
-      .report span { margin-inline-start: 10px; }
-      small { display: block; font-size: 12px; }
     `);
     const section = element("section", "");
     section.setAttribute("aria-label", "Game Check");

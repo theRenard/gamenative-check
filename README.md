@@ -2,9 +2,9 @@
 
 ![Anteprima in inglese del riquadro di Game Check su For The King](docs/game-check-banner.png)
 
-*Anteprima illustrativa. Lo stato delle librerie nell’immagine è dimostrativo.*
+*Anteprima di una versione precedente. Lo stato delle librerie nell’immagine è dimostrativo.*
 
-Estensione per Safari su macOS, Chrome e Firefox. Sulle pagine di gioco riconosciute, Game Check inserisce in cima un riquadro richiudibile con lo stato delle librerie, gli FPS riportati e il dettaglio dei dispositivi. Il riquadro appare sui domini autorizzati in Safari. La verifica automatica invia a GameNative il titolo rilevato. Le liste complete dei giochi restano locali.
+Estensione per Safari su macOS, Chrome e Firefox. Sulle pagine di gioco riconosciute, Game Check inserisce in cima un riquadro richiudibile con lo stato delle librerie, una sintesi delle prestazioni. Il riquadro appare sui domini autorizzati in Safari. La verifica automatica invia a GameNative il titolo rilevato. Le liste complete dei giochi restano locali.
 
 Apri Game Check dalla barra di Safari sulla pagina di un gioco. Il popup rileva il titolo e mostra la collezione importata e i report GameNative per la GPU selezionata. Puoi cambiare il titolo e ripetere la verifica. Il rilevamento usa intestazioni e metadati della pagina, quindi su una recensione, una pagina con più giochi o una localizzazione diversa può servire una correzione.
 
@@ -39,9 +39,7 @@ Nel popup scegli il SoC del dispositivo. La scelta si salva nel browser e aggior
 
 ## GameNative
 
-Il popup consulta l’API pubblica usata dalla [pagina di compatibilità](https://gamenative.app/compatibility/), inviando il titolo cercato. I report sono della community e riportano dispositivo, store, versione dell’app, valutazione ed eventuali FPS. Il popup mette prima l’Odin 3 e tratta i valori di 0 FPS come misurazioni mancanti.
-
-Per **For The King** sono stati osservati 13 report Adreno 830. I valori positivi andavano da 41 a 58 FPS. Un report Odin 3 indicava 58 FPS e 5/5, un altro 54 FPS e 5/5. Un report su un dispositivo Honor segnalava problemi al controller. Il numero di report e l’intervallo possono cambiare.
+Il popup e il riquadro consultano l’API pubblica usata dalla [pagina di compatibilità](https://gamenative.app/compatibility/). La stima usa i report con FPS positivi e sceglie la fascia di 10 FPS che contiene più misurazioni. Mostra la media della fascia e quanti report la compongono sul totale delle misurazioni disponibili. A parità sceglie la fascia più bassa. Con valori sparsi mostra la media complessiva e segnala che manca una fascia ricorrente. Un singolo report viene indicato come tale.
 
 ## Licenza e sicurezza
 
