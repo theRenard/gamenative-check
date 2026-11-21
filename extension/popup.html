@@ -5,7 +5,10 @@
 <title>Game Check</title>
 <link rel="stylesheet" href="popup.css">
 <main>
-<header><strong>Game Check</strong><span>Adreno 830</span></header>
+<header><strong>Game Check</strong></header>
+<label for="soc" data-i18n="socLabel">Phone or handheld SoC</label>
+<select id="soc" disabled></select>
+<p class="muted" data-i18n="socHelp">GameNative reports are filtered by the GPU associated with this SoC.</p>
 <form id="search">
   <label for="title" data-i18n="gameTitle">Game title</label>
   <div class="line"><input id="title" required maxlength="200" placeholder="e.g. For The King" data-i18n-placeholder="titleExample"><button data-i18n="verify">Check</button></div>

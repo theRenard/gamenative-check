@@ -1,5 +1,14 @@
 export const stores = { steam: "Steam", gog: "GOG", epic: "Epic Games Store" };
-export const gpu = "Adreno (TM) 830";
+export const socProfiles = [
+  { id: "8-elite", name: "Snapdragon 8 Elite", gpu: "Adreno 830" },
+  { id: "8-elite-gen-5", name: "Snapdragon 8 Elite Gen 5", gpu: "Adreno 840" },
+  { id: "8-gen-3", name: "Snapdragon 8 Gen 3", gpu: "Adreno 750" },
+  { id: "8-gen-2", name: "Snapdragon 8 Gen 2", gpu: "Adreno 740" }
+];
+
+export function socProfile(id) {
+  return socProfiles.find(profile => profile.id === id) ?? socProfiles[0];
+}
 
 export function normalize(title) {
   return String(title ?? "").replace(/[™®©]/g, "").normalize("NFKD").replace(/\p{M}/gu, "")
@@ -18,13 +27,14 @@ export async function getJSON(url, options = {}) {
   return res.json();
 }
 
-export async function getGameNative(title) {
+export async function getGameNative(title, profile = socProfile()) {
   const base = "https://api.gamenative.app/api/";
   const search = await getJSON(base + "games/search?" + new URLSearchParams({ q: title }));
   if (!Array.isArray(search.games)) throw new Error(browser.i18n.getMessage("invalidSearch"));
   const matches = search.games.filter(game => normalize(game.name) === normalize(title));
   if (matches.length !== 1) return { matches, suggestions: search.games.slice(0, 5) };
   const game = matches[0];
+  const gpu = profile.gpu.replace("Adreno ", "Adreno (TM) ");
   const query = new URLSearchParams({ gameId: game.id, gpu, sort: "rating", dir: "desc", page: 0, limit: 200 });
   const result = await getJSON(base + "compatibility?" + query);
   if (!Array.isArray(result.runs)) throw new Error(browser.i18n.getMessage("invalidReports"));

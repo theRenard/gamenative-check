@@ -1,5 +1,5 @@
 import "./detect.js";
-import { stores, normalize, owns, getJSON, getGameNative, importGog } from "./core.mjs";
+import { stores, normalize, owns, getJSON, getGameNative, importGog, socProfile, socProfiles } from "./core.mjs";
 
 const api = browser;
 const t = (key, ...args) => api.i18n.getMessage(key, args.map(String));
@@ -8,6 +8,10 @@ for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = 
 for (const node of document.querySelectorAll("[data-i18n-placeholder]")) node.placeholder = t(node.dataset.i18nPlaceholder);
 const get = id => document.getElementById(id);
 const titleInput = get("title");
+const socSelect = get("soc");
+for (const profile of socProfiles) {
+  socSelect.add(new Option(`${profile.name} · ${profile.gpu}`, profile.id));
+}
 const status = get("status");
 const reports = get("reports");
 let pageGame;
@@ -23,6 +27,7 @@ async function check() {
   const title = titleInput.value.trim();
   if (!normalize(title)) return;
   const searchId = ++currentSearch;
+  const profile = socProfile(socSelect.value);
   status.textContent = t("searching");
   reports.replaceChildren();
   const steamId = normalize(pageGame?.title) === normalize(title) ? pageGame.steamId : null;
@@ -39,7 +44,7 @@ async function check() {
       row.append(element("span", name), badge);
       return row;
     }));
-    const result = await getGameNative(title);
+    const result = await getGameNative(title, profile);
     if (searchId !== currentSearch) return;
     if (!result.game) {
       status.textContent = result.matches.length ? t("multipleGames")
@@ -54,7 +59,7 @@ async function check() {
       return;
     }
     const { runs, total } = result;
-    if (!runs.length) { status.textContent = t("noReports"); return; }
+    if (!runs.length) { status.textContent = t("noReports", profile.gpu); return; }
     const fps = runs.map(run => Number(run.avgFps)).filter(value => Number.isFinite(value) && value > 0);
     const range = fps.length
       ? t("fpsSamples", Math.round(Math.min(...fps)), Math.round(Math.max(...fps)), fps.length)
@@ -132,6 +137,28 @@ get("manual").addEventListener("submit", event => {
     get("titles").value = "";
   });
 });
+
+try {
+  const { soc } = await api.storage.local.get("soc");
+  socSelect.value = socProfile(soc).id;
+  socSelect.disabled = false;
+  socSelect.addEventListener("change", async () => {
+    const selected = socSelect.value;
+    socSelect.disabled = true;
+    try {
+      await api.storage.local.set({ soc: selected });
+      if (titleInput.value) check();
+    } catch {
+      const { soc } = await api.storage.local.get("soc").catch(() => ({}));
+      socSelect.value = socProfile(soc).id;
+      status.textContent = t("socSaveError");
+    } finally {
+      socSelect.disabled = false;
+    }
+  });
+} catch {
+  status.textContent = t("socSaveError");
+}
 
 try {
   const tab = await activeTab();

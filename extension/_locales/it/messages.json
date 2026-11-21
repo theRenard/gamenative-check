@@ -33,7 +33,7 @@
     "message": "$1 di $2"
   },
   "description": {
-    "message": "Controlla la tua collezione PC e i report GameNative per Adreno 830."
+    "message": "Controlla le librerie dei tuoi giochi PC e i report GameNative per il tuo dispositivo."
   },
   "detected": {
     "message": "Titolo rilevato dalla scheda. Puoi correggerlo."
@@ -120,7 +120,7 @@
     "message": "Nessun titolo corrispondente su GameNative."
   },
   "noReports": {
-    "message": "Nessun report per Adreno 830."
+    "message": "Nessun report per $1."
   },
   "onePerLine": {
     "message": "Un titolo per riga"
@@ -148,6 +148,15 @@
   },
   "searching": {
     "message": "Ricerca su GameNative…"
+  },
+  "socHelp": {
+    "message": "I report GameNative sono filtrati in base alla GPU associata al SoC."
+  },
+  "socLabel": {
+    "message": "SoC del telefono o della console"
+  },
+  "socSaveError": {
+    "message": "Impossibile salvare la preferenza del SoC."
   },
   "steamKey": {
     "message": "Chiave Steam Web API"

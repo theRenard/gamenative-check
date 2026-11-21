@@ -12,12 +12,12 @@
     return node;
   }
 
-  function renderReports(section, reports) {
+  function renderReports(section, reports, profile) {
     if (reports.state !== "ok" || !reports.runs.length) {
       section.append(element("p", {
         unknown: t("bannerUnknown"),
         error: t("bannerNetwork")
-      }[reports.state] ?? t("noReports")));
+      }[reports.state] ?? t("noReports", profile.gpu)));
       return;
     }
     const { runs, total } = reports;
@@ -89,7 +89,8 @@
     const dismiss = element("button", t("close"));
     dismiss.type = "button";
     dismiss.addEventListener("click", () => { closed = shown; next.remove(); });
-    header.append(element("h2", `${game.title} · Adreno 830`), link, dismiss);
+    const heading = element("h2", game.title);
+    header.append(heading, link, dismiss);
     const body = element("div", "");
     body.setAttribute("aria-live", "polite");
     body.append(element("p", t("checking")));
@@ -99,7 +100,7 @@
     root.append(section);
     document.body.prepend(next);
     host = next;
-    return body;
+    return { body, heading };
   }
 
   async function update(force = false) {
@@ -112,19 +113,20 @@
     const key = `${location.origin}${location.pathname}\n${game.title}`;
     if (key === closed || (!force && key === shown && host?.isConnected)) return;
     shown = key;
-    const body = mount(game);
+    const { body, heading } = mount(game);
     const currentHost = host;
     try {
       const data = await browser.runtime.sendMessage({ type: "game-check-banner", ...game });
       if (host !== currentHost || !currentHost.isConnected) return;
       if (!data || data.error) throw new Error();
+      heading.textContent = `${game.title} · ${data.profile.name} · ${data.profile.gpu}`;
       const list = element("ul", "");
       for (const { label, owned } of data.libraries) {
         const status = owned === null ? t("unconfigured") : owned ? t("owned") : t("absent");
         list.append(element("li", `${label}: ${status}`));
       }
       body.replaceChildren(list);
-      renderReports(body, data.reports);
+      renderReports(body, data.reports, data.profile);
     } catch {
       body.replaceChildren(element("p", t("bannerError")));
     }
@@ -141,7 +143,7 @@
     schedule();
   }, 750);
   browser.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && ["steam", "gog", "epic"].some(key => key in changes)) update(true);
+    if (area === "local" && ["steam", "gog", "epic", "soc"].some(key => key in changes)) update(true);
   });
   update();
 })();

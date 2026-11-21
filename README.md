@@ -6,7 +6,7 @@
 
 Estensione per Safari su macOS, Chrome e Firefox. Sulle pagine di gioco riconosciute, Game Check inserisce in cima un riquadro richiudibile con lo stato delle librerie, gli FPS riportati e il dettaglio dei dispositivi. Il riquadro appare sui domini autorizzati in Safari. La verifica automatica invia a GameNative il titolo rilevato. Le liste complete dei giochi restano locali.
 
-Apri Game Check dalla barra di Safari sulla pagina di un gioco. Il popup rileva il titolo e mostra la collezione importata e i report GameNative per Adreno 830. Puoi cambiare il titolo e ripetere la verifica. Il rilevamento usa intestazioni e metadati della pagina, quindi su una recensione, una pagina con più giochi o una localizzazione diversa può servire una correzione.
+Apri Game Check dalla barra di Safari sulla pagina di un gioco. Il popup rileva il titolo e mostra la collezione importata e i report GameNative per la GPU selezionata. Puoi cambiare il titolo e ripetere la verifica. Il rilevamento usa intestazioni e metadati della pagina, quindi su una recensione, una pagina con più giochi o una localizzazione diversa può servire una correzione.
 
 L’interfaccia segue la lingua del browser. È disponibile in italiano e inglese, con l’inglese come predefinito per le altre lingue. Le note dei report restano nella lingua originale.
 
@@ -32,6 +32,10 @@ Apri o ricarica una pagina di gioco autorizzata per vedere il riquadro. Ogni bro
 - **GOG**. Accedi al tuo account GOG in Safari. Sulla [pagina account](https://www.gog.com/account) apri il popup e scegli **Importa da GOG**. La richiesta usa la sessione Safari nella scheda GOG. L’endpoint account è usato dal sito e può cambiare. L’importazione riguarda la lista visibile normalmente nell’account, che può escludere titoli nascosti.
 - **Epic Games Store**. Importazione facoltativa incollando un titolo per riga.
 - Le liste sono salvate localmente. Ripeti l’importazione quando cambia la collezione. Il confronto usa l’AppID Steam quando disponibile direttamente nell’URL, altrimenti il titolo normalizzato. Edizioni o titoli localizzati possono essere registrati con nomi diversi.
+
+## SoC e GPU
+
+Nel popup scegli il SoC del dispositivo. La scelta si salva nel browser e aggiorna il riquadro già aperto. Sono disponibili Snapdragon 8 Elite (predefinito), 8 Elite Gen 5, 8 Gen 3 e 8 Gen 2. GameNative filtra per GPU: i risultati possono includere dispositivi diversi con la stessa GPU.
 
 ## GameNative
 

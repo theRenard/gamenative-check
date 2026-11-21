@@ -1,13 +1,13 @@
-import { stores, normalize, owns, getGameNative } from "./core.mjs";
+import { stores, normalize, owns, getGameNative, socProfile } from "./core.mjs";
 
 const cache = new Map();
 
-async function compatibility(title) {
-  const key = normalize(title);
+async function compatibility(title, profile) {
+  const key = `${profile.id}:${normalize(title)}`;
   const previous = cache.get(key);
   if (previous?.expires > Date.now()) return previous.result;
 
-  const result = getGameNative(title).then(value => {
+  const result = getGameNative(title, profile).then(value => {
     if (!value.game) return { state: "unknown" };
     return {
       state: "ok",
@@ -32,18 +32,17 @@ browser.runtime.onMessage.addListener((message, sender, respond) => {
       typeof message.title !== "string" || message.title.length > 200 || !normalize(message.title)) return;
   const { title } = message;
   const steamId = /^\d+$/.test(message.steamId ?? "") ? message.steamId : null;
-  const collection = browser.storage.local.get(Object.keys(stores)).then(libraries =>
-    Object.entries(stores).map(([id, label]) => {
-      const library = libraries[id];
+  browser.storage.local.get([...Object.keys(stores), "soc"]).then(async settings => {
+    const profile = socProfile(settings.soc);
+    const libraries = Object.entries(stores).map(([id, label]) => {
+      const library = settings[id];
       return {
         label,
         owned: library ? owns(library.games, title, id === "steam" ? steamId : null) : null
       };
-    })
-  );
-  Promise.all([collection, compatibility(title)]).then(
-    ([libraries, reports]) => respond({ libraries, reports }),
-    () => respond({ error: true })
-  );
+    });
+    const reports = await compatibility(title, profile);
+    return { libraries, reports, profile };
+  }).then(respond, () => respond({ error: true }));
   return true;
 });
