@@ -89,7 +89,12 @@ def for_browser(payload, target):
         manifest["browser_specific_settings"] = {
             "gecko": {"id": "game-check@therenard", "strict_min_version": "140.0"}
         }
-    return {**payload, "manifest.json": (json.dumps(manifest, indent=2) + "\n").encode()}
+    popup = payload["popup.html"].replace(b' class="safari-popup"', b"", 1)
+    return {
+        **payload,
+        "manifest.json": (json.dumps(manifest, indent=2) + "\n").encode(),
+        "popup.html": popup,
+    }
 
 
 def build(archive, payload):

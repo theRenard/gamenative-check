@@ -22,6 +22,15 @@ body {
   color: var(--ink);
 }
 
+/* Keep Safari's native popover from resizing when the settings expand. */
+html.safari-popup,
+html.safari-popup body {
+  width: 390px;
+  height: 520px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 main { padding: 16px; }
 header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 h1, h2, h3, label, button, summary { font-family: var(--mono); }
