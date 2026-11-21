@@ -99,3 +99,9 @@ export async function importGog() {
       : /^gog[A-Z]/.test(error.message) ? error.message : "gogError" };
   }
 }
+
+
+export function freshPageReports(saved, profile, title) {
+  return saved?.profileId === profile.id && saved.title === title &&
+    saved.savedAt > Date.now() - 10 * 60 * 1000 ? saved.reports : null;
+}

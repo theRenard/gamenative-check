@@ -1,4 +1,5 @@
-import { stores, normalize, owns, getGameNative, socProfile, summarizeFps } from "./core.mjs";
+import "./detect.js";
+import { stores, normalize, owns, getGameNative, socProfile, summarizeFps, freshPageReports } from "./core.mjs";
 
 const cache = new Map();
 
@@ -28,7 +29,8 @@ browser.runtime.onMessage.addListener((message, sender, respond) => {
       typeof message.title !== "string" || message.title.length > 200 || !normalize(message.title)) return;
   const { title } = message;
   const steamId = /^\d+$/.test(message.steamId ?? "") ? message.steamId : null;
-  browser.storage.local.get([...Object.keys(stores), "soc"]).then(async settings => {
+  const pageKey = sender.url ? globalThis.gameCheckPageKey(sender.url) : null;
+  browser.storage.local.get([...Object.keys(stores), "soc", ...(pageKey ? [pageKey] : [])]).then(async settings => {
     const profile = socProfile(settings.soc);
     const libraries = Object.entries(stores).map(([id, label]) => {
       const library = settings[id];
@@ -37,7 +39,7 @@ browser.runtime.onMessage.addListener((message, sender, respond) => {
         owned: library ? owns(library.games, title, id === "steam" ? steamId : null) : null
       };
     });
-    const reports = await compatibility(title, profile);
+    const reports = freshPageReports(settings[pageKey], profile, title) ?? await compatibility(title, profile);
     return { libraries, reports, profile };
   }).then(respond, () => respond({ error: true }));
   return true;

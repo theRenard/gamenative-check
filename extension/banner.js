@@ -3,7 +3,7 @@
   const ownerAttribute = "data-game-check-banner-owner";
   let ownsBanner = false;
   let host;
-  let correction;
+
   let shown;
   let closed;
   let timer;
@@ -113,7 +113,11 @@
   }
 
   async function update(force = false) {
-    const game = correction?.url === location.href ? correction.game : globalThis.inspectGamePage(true);
+    const href = location.href;
+    const pageKey = globalThis.gameCheckPageKey(href);
+    const { [pageKey]: saved } = await browser.storage.local.get(pageKey).catch(() => ({}));
+    if (href !== location.href) return;
+    const game = saved ?? globalThis.inspectGamePage(true);
     if (!game?.title) {
       shown = undefined;
       host?.remove();
@@ -131,7 +135,7 @@
     const { body, heading } = mount(game);
     const currentHost = host;
     try {
-      const data = await browser.runtime.sendMessage({ type: "game-check-banner", ...game });
+      const data = await browser.runtime.sendMessage({ type: "game-check-banner", title: game.title, steamId: game.steamId });
       if (host !== currentHost || !currentHost.isConnected) return;
       if (!data || data.error) throw new Error();
       heading.textContent = `${game.title} · ${data.profile.name} · ${data.profile.gpu}`;
@@ -159,22 +163,11 @@
     observedUrl = location.href;
     schedule();
   }, 750);
-  browser.runtime.onMessage.addListener((message, sender, respond) => {
-    if (message?.url !== location.href) return;
-    if (message.type === "game-check-get-corrected-title") {
-      respond(correction?.url === location.href ? correction.game : null);
-      return;
-    }
-    if (message.type !== "game-check-correct-title" ||
-        typeof message.title !== "string" || !message.title.trim() || message.title.length > 200) return;
-    const steamId = /^\d+$/.test(message.steamId ?? "") ? message.steamId : null;
-    correction = { url: location.href, game: { title: message.title, steamId } };
-    closed = undefined;
-    update();
-    respond(true);
-  });
   browser.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && ["steam", "gog", "soc"].some(key => key in changes)) update(true);
+    if (area !== "local") return;
+    if ([globalThis.gameCheckPageKey(location.href), "steam", "gog", "soc"].some(key => key in changes)) {
+      update(true);
+    }
   });
   update();
 })();

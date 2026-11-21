@@ -1,3 +1,8 @@
+globalThis.gameCheckPageKey = function gameCheckPageKey(href) {
+  const url = new URL(href);
+  return `game-check-result:${url.origin}${url.pathname}${url.search}${url.hash}`;
+};
+
 globalThis.inspectGamePage = function inspectGamePage(onlyGame = false) {
   const meta = name => document.querySelector(`meta[property="${name}"], meta[name="${name}"]`)?.content;
   function structuredTitle(node, depth = 0) {
@@ -23,5 +28,5 @@ globalThis.inspectGamePage = function inspectGamePage(onlyGame = false) {
   const schemaTitle = names.find(Boolean);
   if (onlyGame && !storeGame && !schemaTitle) return null;
   const title = (storeGame && heading) || schemaTitle || meta("og:title") || heading || document.title;
-  return { title: title.replace(/\s*\|\s*Steam PC Game.*$|\s+(?:on Steam|on GOG\.com)$/i, "").trim().slice(0, 200), steamId: ownSteam || null };
+  return { title: title.replace(/\s*\|\s*Steam PC Game.*$|\s+(?:on Steam|sur Steam|auf Steam|en Steam|su Steam|on GOG\.com)$/i, "").trim().slice(0, 200), steamId: ownSteam || null, href: url.href };
 };

@@ -1,5 +1,5 @@
 import "./detect.js";
-import { stores, normalize, owns, getJSON, getGameNative, importGog, socProfile, socProfiles, summarizeFps } from "./core.mjs";
+import { stores, normalize, owns, getJSON, getGameNative, importGog, socProfile, socProfiles, summarizeFps, freshPageReports } from "./core.mjs";
 
 const api = browser;
 const t = (key, ...args) => api.i18n.getMessage(key, args.map(String));
@@ -15,7 +15,7 @@ for (const profile of socProfiles) {
 const status = get("status");
 const reports = get("reports");
 let pageGame;
-let pageTab;
+let pageKey;
 let currentSearch = 0;
 
 function element(tag, label) {
@@ -81,7 +81,7 @@ try {
   }
 }
 
-async function check({ syncBanner = false } = {}) {
+async function check({ refresh = false } = {}) {
   const title = titleInput.value.trim();
   if (!normalize(title)) return;
   const searchId = ++currentSearch;
@@ -90,7 +90,7 @@ async function check({ syncBanner = false } = {}) {
   reports.replaceChildren();
   const steamId = normalize(pageGame?.title) === normalize(title) ? pageGame.steamId : null;
   try {
-    const snapshots = await api.storage.local.get(Object.keys(stores));
+    const snapshots = await api.storage.local.get([...Object.keys(stores), ...(pageKey ? [pageKey] : [])]);
     if (searchId !== currentSearch) return;
     get("ownership").replaceChildren(...Object.entries(stores).map(([key, name]) => {
       const row = element("li", "");
@@ -102,28 +102,37 @@ async function check({ syncBanner = false } = {}) {
       row.append(element("span", name), badge);
       return row;
     }));
-    const result = await getGameNative(title, profile);
+    let result;
+    let summary;
+    let hasReports;
+    const cached = !refresh && freshPageReports(snapshots[pageKey], profile, title);
+    if (cached) ({ summary, hasReports } = cached);
+    else {
+      result = await getGameNative(title, profile);
+      hasReports = result.runs?.length > 0;
+      summary = summarizeFps(result.runs ?? []);
+    }
     if (searchId !== currentSearch) return;
-    if (!result.game) {
+    if (result && !result.game) {
       status.textContent = result.matches.length ? t("multipleGames")
         : t("noGame");
       if (!result.matches.length) {
         for (const guess of result.suggestions) {
           const button = element("button", guess.name);
-          button.addEventListener("click", () => { titleInput.value = guess.name; check({ syncBanner: true }); });
+          button.addEventListener("click", () => { titleInput.value = guess.name; check({ refresh: true }); });
           reports.append(button);
         }
       }
       return;
     }
-    if (syncBanner && pageTab?.url) {
-      // The service page might not permit the content script. Keep the popup result usable.
-      api.tabs.sendMessage(pageTab.id, {
-        type: "game-check-correct-title", url: pageTab.url, title, steamId
+    if (!cached && pageKey) {
+      await api.storage.local.set({
+        [pageKey]: { title, steamId, profileId: profile.id, savedAt: Date.now(),
+          reports: { state: "ok", hasReports, summary } }
       }).catch(() => {});
+      if (searchId !== currentSearch) return;
     }
-    if (!result.runs.length) { status.textContent = t("noReports", profile.gpu); return; }
-    const summary = summarizeFps(result.runs);
+    if (!hasReports) { status.textContent = t("noReports", profile.gpu); return; }
     if (!summary) status.textContent = t("missingFps");
     else if (summary.measured === 1) status.textContent = t("fpsSingle", summary.fps);
     else if (summary.recurring) status.textContent = t("fpsTypical", summary.fps, summary.count, summary.measured);
@@ -153,7 +162,7 @@ async function sync(button, action) {
   finally { button.disabled = false; }
 }
 
-get("search").addEventListener("submit", event => { event.preventDefault(); check({ syncBanner: true }); });
+get("search").addEventListener("submit", event => { event.preventDefault(); check({ refresh: true }); });
 get("steam").addEventListener("submit", event => {
   event.preventDefault();
   sync(event.submitter, async () => {
@@ -211,14 +220,12 @@ try {
 
 try {
   const tab = await activeTab();
-  pageTab = tab;
   const [{ result }] = await api.scripting.executeScript({ target: { tabId: tab.id }, func: globalThis.inspectGamePage });
   if (result?.title && !titleInput.value) {
     pageGame = result;
-    const corrected = await api.tabs.sendMessage(tab.id, {
-      type: "game-check-get-corrected-title", url: tab.url
-    }).catch(() => null);
-    if (!titleInput.value) titleInput.value = corrected?.title ?? result.title;
+    if (result.href) pageKey = globalThis.gameCheckPageKey(result.href);
+    const saved = pageKey ? (await api.storage.local.get(pageKey).catch(() => ({})))[pageKey] : null;
+    if (!titleInput.value) titleInput.value = saved?.title ?? result.title;
     get("source").textContent = t("detected");
     if (!tab.url?.startsWith("https://www.gog.com/account")) check();
     else {
