@@ -53,3 +53,33 @@ Con `--verify-only`, lo stesso comando controlla che uno ZIP esistente contenga 
 Il workflow [Package and security checks](.github/workflows/security.yml) esegue Gitleaks sulla cronologia Git e ClamAV sul sorgente dell’estensione e sugli ZIP ricostruiti. Gli scanner sono gratuiti e girano sul runner di GitHub Actions. ClamAV scarica le firme dal proprio servizio senza inviare il pacchetto a un portale pubblico. L’esecuzione su repository privati usa la quota Actions del tuo piano. Questi controlli possono individuare segreti e malware noto, ma da soli non certificano la sicurezza del codice.
 
 L’estensione contatta GameNative con il titolo rilevato, Steam con SteamID e chiave durante l’importazione, e GOG dalla scheda autenticata durante l’importazione. Le liste importate restano nella memoria locale dell’estensione, separata per ogni browser. L’estensione non include dipendenze JavaScript esterne.
+
+## Raycast su macOS
+
+Il comando **Check Current Page** legge il contenuto della scheda attiva tramite [Raycast Companion](https://manual.raycast.com/browser-extension) per Safari, Firefox e browser Chromium. Assegnagli una scorciatoia nelle impostazioni di Raycast per lanciarlo direttamente dalla pagina del gioco. Il rilevamento usa intestazioni e metadati e può chiederti di scegliere o correggere il titolo. Senza Companion puoi selezionare il titolo nella pagina o usare **Search Games**.
+
+Dalla cartella del repository, con Node.js 22.22.2 o successivo:
+
+```sh
+cd raycast
+npm ci
+npm run dev
+```
+
+Per una prima prova, apri [For The King su Fanatical](https://www.fanatical.com/en/game/for-the-king) e lancia **Check Current Page**. Scegli **Device SoC** in **Open Game Check Settings** e riapri il comando per applicare la modifica. Game Check ricorda il titolo scelto per la pagina e conserva il risultato per dieci minuti. **Refresh GameNative** ripete la richiesta.
+
+Apri **Open Game Check Settings** per salvare SteamID64 e chiave Web API e, per GOG, scegliere un file di testo UTF-8 con un titolo per riga. Raycast salva la chiave come preferenza di tipo password. La chiave viene inviata solo a Steam quando scegli **Sync Steam Library** in **Manage Libraries**. I controlli successivi usano la libreria Steam importata localmente. Game Check rilegge il file GOG all’apertura del comando, quindi puoi aggiornarne il contenuto senza riselezionarlo. Puoi anche incollare i titoli manualmente in **Manage Libraries**.
+
+### Sincronizzare il profilo pubblico GOG
+
+In **Open Game Check Settings → GOG Public Profile**, inserisci il nome utente o il link alla scheda Games. Apri **Manage Libraries → Manage GOG → Sync GOG Public Profile**. Game Check scarica tutte le pagine e salva la libreria solo dopo aver verificato il totale. Ripeti la sincronizzazione quando cambia la libreria. La copia del profilo ha precedenza sul file GOG, se configurato; rimuovi il profilo dalle preferenze per tornare agli altri metodi.
+
+### Importare GOG dal browser
+
+1. Accedi alla [pagina account GOG](https://www.gog.com/account) e in Game Check per il browser scegli **Import from GOG**. Se hai già importato la libreria nel browser, puoi usare la copia esistente.
+2. Nello stesso popup scegli **Copy GOG Library for Raycast**.
+3. In Raycast apri **Manage Libraries**, seleziona **Manage GOG** e scegli **Import GOG from Browser**. Se nelle preferenze è selezionato un file GOG, rimuovilo per usare questo flusso.
+
+Gli appunti contengono solo i titoli dei giochi. L’import sostituisce la copia GOG locale di Raycast.
+
+Raycast conserva le liste separatamente dall’estensione browser. Il contenuto della pagina viene analizzato in locale. GameNative riceve il titolo del gioco e i parametri della ricerca dei report.

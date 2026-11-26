@@ -208,5 +208,14 @@
   },
   "verify": {
     "message": "Verifica"
+  },
+  "copyGogRaycast": {
+    "message": "Copia libreria GOG per Raycast"
+  },
+  "gogCopiedRaycast": {
+    "message": "Libreria GOG copiata. In Raycast, scegli Import GOG from Browser."
+  },
+  "gogCopyFailed": {
+    "message": "Impossibile copiare la libreria GOG."
   }
 }

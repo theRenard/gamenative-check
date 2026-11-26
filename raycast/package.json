@@ -1,0 +1,97 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "game-check",
+  "title": "Game Check",
+  "description": "Check Steam and GOG ownership and GameNative performance.",
+  "icon": "game-check.png",
+  "author": "therenard",
+  "license": "MIT",
+  "categories": [
+    "Fun"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "check-current-page",
+      "title": "Check Current Page",
+      "description": "Find the game on the active browser page and check your libraries and GameNative.",
+      "mode": "view"
+    },
+    {
+      "name": "search-games",
+      "title": "Search Games",
+      "description": "Check a game by title.",
+      "mode": "view"
+    },
+    {
+      "name": "manage-libraries",
+      "title": "Manage Libraries",
+      "description": "Import and browse your Steam and GOG libraries.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "deviceSoc",
+      "title": "Device SoC",
+      "description": "Device used to filter GameNative reports. Automatic uses your previous selection or Snapdragon 8 Elite.",
+      "type": "dropdown",
+      "required": false,
+      "default": "automatic",
+      "data": [
+        { "title": "Automatic", "value": "automatic" },
+        { "title": "Snapdragon 8 Elite · Adreno 830", "value": "8-elite" },
+        { "title": "Snapdragon 8 Elite Gen 5 · Adreno 840", "value": "8-elite-gen-5" },
+        { "title": "Snapdragon 8 Gen 3 · Adreno 750", "value": "8-gen-3" },
+        { "title": "Snapdragon 8 Gen 2 · Adreno 740", "value": "8-gen-2" }
+      ]
+    },
+    {
+      "name": "steamId",
+      "title": "SteamID64",
+      "description": "The Steam account to use when syncing your library.",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "17-digit SteamID64"
+    },
+    {
+      "name": "steamApiKey",
+      "title": "Steam Web API Key",
+      "description": "Sent to Steam when you sync your Steam library.",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "gogProfile",
+      "title": "GOG Public Profile",
+      "description": "Your public GOG username or Games page URL. Sync from Manage Libraries.",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "GOG username or profile URL"
+    },
+    {
+      "name": "gogLibraryFile",
+      "title": "GOG Library File",
+      "description": "A UTF-8 text file containing one GOG game title per line. Its contents are read when Game Check opens.",
+      "type": "file",
+      "required": false
+    }
+  ],
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@raycast/api": "2.12.0",
+    "parse5": "8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

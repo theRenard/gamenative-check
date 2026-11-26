@@ -73,8 +73,27 @@ function renderImportedLibrary(key, snapshot) {
   row.replaceChildren(details);
 }
 
+let gogTitlesForRaycast;
+function updateGogTransfer(snapshot) {
+  gogTitlesForRaycast = Array.isArray(snapshot?.games)
+    ? snapshot.games.map(game => game.title).filter(title => typeof title === "string" && normalize(title))
+    : undefined;
+  get("copy-gog").disabled = !gogTitlesForRaycast;
+}
+
+get("copy-gog").addEventListener("click", async () => {
+  if (!gogTitlesForRaycast) return;
+  try {
+    await navigator.clipboard.writeText(JSON.stringify({ format: "game-check:gog:1", titles: gogTitlesForRaycast }));
+    get("sync").textContent = t("gogCopiedRaycast");
+  } catch {
+    get("sync").textContent = t("gogCopyFailed");
+  }
+});
+
 try {
   const snapshots = await api.storage.local.get(Object.keys(stores));
+  updateGogTransfer(snapshots.gog);
   for (const key of libraryRows.keys()) renderImportedLibrary(key, snapshots[key]);
 } catch {
   for (const { row, name } of libraryRows.values()) {
@@ -155,6 +174,7 @@ async function save(key, games) {
   const snapshot = { games, updatedAt: Date.now() };
   await api.storage.local.set({ [key]: snapshot });
   renderImportedLibrary(key, snapshot);
+  if (key === "gog") updateGogTransfer(snapshot);
   get("sync").textContent = t("saved", stores[key], games.length);
   if (titleInput.value) check();
 }
