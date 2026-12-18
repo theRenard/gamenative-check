@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getGameNative, getGameNativeReports, summarizeFps } from "../../extension/core.mjs";
+import { getGameNative, getGameNativeReports, summarizeFps } from "../src/core.mjs";
 import { pageContext } from "../src/page.ts";
 
 test("reads the game name from a store page and preserves subtitles", () => {
@@ -82,11 +82,43 @@ test("reads store metadata from the head, preferring Open Graph and accepting Tw
 });
 
 test("suggests the GOG title for DOOM and leaves the decision to the user", async () => {
-  const { owns } = await import("../../extension/core.mjs");
+  const { owns } = await import("../src/core.mjs");
   const { similarTitles } = await import("../src/similar-titles.ts");
   const entries = ["DOOM Eternal", "DOOM (2016)", "DOOM I Enhanced", "Hades II"].map(title => ({ title }));
   assert.equal(owns(entries, "DOOM"), false);
   assert.equal(similarTitles("DOOM", entries)[0].title, "DOOM (2016)");
   assert.equal(owns(entries, "DOOM (2016)"), true);
   assert.equal(similarTitles("Hads II", entries)[0].title, "Hades II");
+});
+
+test("uses the Steam game heading instead of promotional page metadata", () => {
+  const page = pageContext(`
+    <title>40% di sconto su Hades II su Steam</title>
+    <meta property="og:title" content="40% di sconto su Hades II su Steam">
+    <meta property="og:url" content="https://store.steampowered.com/app/1145350/Hades_II/">
+    <div id="appHubAppName">Hades II</div>
+  `);
+  assert.equal(page.candidates[0], "Hades II");
+  assert.equal(page.steamId, "1145350");
+});
+
+test("cleans localized Steam sale metadata when the game heading is unavailable", () => {
+  const url = "https://store.steampowered.com/app/620/Portal_2/";
+  for (const title of [
+    "80% di sconto su Portal 2 su Steam",
+    "Save 80% on Portal 2 on Steam",
+    "Risparmia il 80% su Portal 2 su Steam",
+  ]) {
+    assert.deepEqual(pageContext(`<title>${title}</title>`, url).candidates, ["Portal 2"]);
+    assert.deepEqual(pageContext("", url, title).candidates, ["Portal 2"]);
+  }
+});
+
+test("preserves game titles containing promotion-like words and subtitles", () => {
+  const name = "Save 50% on Adventure: The Sequel";
+  const page = pageContext(`<div id="appHubAppName">${name}</div>`,
+    "https://store.steampowered.com/app/1234/Adventure/");
+  assert.deepEqual(page.candidates, [name]);
+  assert.deepEqual(pageContext("<title>Save 50% on Adventure: The Sequel</title>",
+    "https://example.com/").candidates, [name]);
 });

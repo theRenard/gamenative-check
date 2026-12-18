@@ -1,7 +1,7 @@
-import { Action, ActionPanel, Clipboard, Form, getPreferenceValues, List, LocalStorage, openExtensionPreferences, showToast, Toast } from "@raycast/api";
+import { Action, ActionPanel, Form, getPreferenceValues, List, LocalStorage, openExtensionPreferences, showToast, Toast } from "@raycast/api";
 import { readFile } from "node:fs/promises";
 import { useEffect, useRef, useState } from "react";
-import { getJSON, normalize, stores } from "../../extension/core.mjs";
+import { getJSON, normalize, stores } from "./core.mjs";
 
 import { fetchGogLibrary, gogUsername } from "./gog-public";
 
@@ -135,22 +135,6 @@ export function Libraries({ onChange }: { onChange?: (libraries: Libraries) => v
     }
   }
 
-  async function importGog() {
-    try {
-      const text = await Clipboard.readText();
-      const transfer = JSON.parse(text ?? "null");
-      if (transfer?.format !== "game-check:gog:1" || !Array.isArray(transfer.titles) ||
-          !transfer.titles.every((title: unknown) => typeof title === "string" && normalize(title))) {
-        throw new Error("Invalid GOG transfer");
-      }
-      const games = parseTitles(transfer.titles);
-      await save("gog", games);
-      await showToast(Toast.Style.Success, `${games.length} GOG titles imported`);
-    } catch {
-      await showToast(Toast.Style.Failure, "Could not import GOG from the clipboard", "In the browser extension, choose Copy GOG Library for Raycast first.");
-    }
-  }
-
   return <List isLoading={loading} searchBarPlaceholder="Filter imported games">
     {storeIds.map((store) => {
       const entries = libraries?.[store];
@@ -158,7 +142,6 @@ export function Libraries({ onChange }: { onChange?: (libraries: Libraries) => v
       const actions = <ActionPanel>
         {store === "steam" && <Action title="Sync Steam Library" onAction={syncSteam} />}
         {store === "gog" && <Action title="Sync GOG Public Profile" onAction={syncGog} />}
-        {store === "gog" && canImportGogManually && <Action title="Import GOG from Browser" onAction={importGog} />}
         <Action title="Open Game Check Settings" onAction={openExtensionPreferences} />
         {(store === "steam" || canImportGogManually) &&
           <Action.Push title={`Paste ${stores[store]} Titles`} target={<ImportTitles store={store} save={save} />} />}

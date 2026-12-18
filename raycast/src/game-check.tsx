@@ -3,7 +3,7 @@ import {
 } from "@raycast/api";
 import { createHash } from "node:crypto";
 import { useEffect, useState } from "react";
-import { getGameNative, getGameNativeReports, normalize, owns, socProfile, summarizeFps } from "../../extension/core.mjs";
+import { getGameNative, getGameNativeReports, normalize, owns, socProfile, summarizeFps } from "./core.mjs";
 import { Libraries, readLibraries } from "./libraries";
 import { pageContext, storefrontProduct } from "./page";
 import { similarTitles } from "./similar-titles";
@@ -41,7 +41,7 @@ async function readBrowserPage(trace: PageTrace, tab?: BrowserExtension.Tab) {
   const head = await read("head");
   const metadata = pageContext(head, tab?.url);
   trace(`${scope} · head interpretation`, traceContext(metadata));
-  if (metadata.candidates.length && (tab || metadata.steamId || storefrontProduct(metadata.key))) {
+  if (metadata.candidates.length && !metadata.steamId && (tab || storefrontProduct(metadata.key))) {
     return metadata;
   }
 

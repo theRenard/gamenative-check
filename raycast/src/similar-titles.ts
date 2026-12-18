@@ -1,4 +1,4 @@
-import { normalize } from "../../extension/core.mjs";
+import { normalize } from "./core.mjs";
 
 function editDistance(left: string, right: string) {
   let row = Array.from({ length: right.length + 1 }, (_, index) => index);

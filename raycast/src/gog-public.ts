@@ -1,4 +1,4 @@
-import { getJSON } from "../../extension/core.mjs";
+import { getJSON } from "./core.mjs";
 
 type GogGame = { id: string; title: string };
 

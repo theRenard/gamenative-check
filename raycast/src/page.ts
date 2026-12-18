@@ -1,5 +1,5 @@
 import { parse, type DefaultTreeAdapterTypes as Tree } from "parse5";
-import { normalize } from "../../extension/core.mjs";
+import { normalize } from "./core.mjs";
 
 export function storefrontProduct(url: string) {
   return /^https:\/\/(?:store\.steampowered\.com\/app\/\d+(?:[/?#]|$)|(?:www\.)?fanatical\.com\/(?:[\w-]+\/)?game\/[^/?#]+|(?:www\.)?gog\.com\/(?:[\w-]+\/)?game\/[^/?#]+)/i.test(url);
@@ -73,7 +73,12 @@ export function pageContext(html: string, tabUrl?: string, tabTitle = "") {
 
   const product = storefrontProduct(tabUrl || canonical || ogUrl);
   const candidates = new Map<string, string>();
-  for (const rawTitle of [...(steamId ? [steamTitle] : []), ...games, ...(product ? [ogTitle, twitterTitle, ...headings.slice(0, 1)] : [...headings, ogTitle, twitterTitle]), title, ...(product ? [tabTitle] : [])]) {
+  function cleanMetadataTitle(value: string) {
+    if (!steamId) return value;
+    return value.replace(/^(?:save\s+\d+%\s+on|\d+%\s+di\s+sconto\s+su|risparmia\s+(?:il\s+)?\d+%\s+su)\s+(.+?)\s+(?:on|su) Steam$/i, "$1");
+  }
+
+  for (const rawTitle of [...(steamId ? [steamTitle] : []), ...games, ...(product ? [cleanMetadataTitle(ogTitle), cleanMetadataTitle(twitterTitle), ...headings.slice(0, 1)] : [...headings, ogTitle, twitterTitle]), cleanMetadataTitle(title), ...(product ? [cleanMetadataTitle(tabTitle)] : [])]) {
     const name = rawTitle.replace(/\s*\|\s*(?:PC Steam Game|Steam PC Game).*$|\s+(?:on Steam|sur Steam|auf Steam|en Steam|su Steam|on GOG\.com)$/i, "")
       .replace(/\s+/g, " ").trim().slice(0, 200);
     const normalized = normalize(name);

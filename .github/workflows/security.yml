@@ -1,4 +1,4 @@
-name: Package and security checks
+name: Raycast and security checks
 
 on:
   push:
@@ -19,11 +19,20 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Build and verify browser packages
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: raycast/package-lock.json
+
+      - name: Install and verify Raycast extension
+        working-directory: raycast
         run: |
-          for browser in safari chrome firefox; do
-            python3 scripts/check-package.py --target "$browser" "/tmp/game-check-$browser.zip"
-          done
+          npm ci
+          npm test
+          npm run typecheck
+          npm run build
 
       - name: Install scanners
         run: |
@@ -38,5 +47,5 @@ jobs:
           sudo systemctl stop clamav-freshclam
           sudo freshclam
 
-      - name: Scan extension and ZIP
-        run: clamscan --recursive --infected extension /tmp/game-check-{safari,chrome,firefox}.zip
+      - name: Scan Raycast sources
+        run: clamscan --recursive --infected raycast/src raycast/test raycast/assets
