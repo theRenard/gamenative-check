@@ -1,6 +1,15 @@
 {
   "version": 1,
-  "lastCommit": null,
-  "generatedAt": null,
-  "entries": {}
+  "lastCommit": "7c19b57a5b2659e89533435468fbc955c9d911ca",
+  "generatedAt": "2026-12-18T22:06:49.629268+00:00",
+  "entries": {
+    "entries/2026-11-checking-before-buying.md": {
+      "sha": "281f5af459180a2ee4940c159fbe317f8059ab5571af52a02efd798de5ab509c",
+      "locked": false
+    },
+    "entries/2026-12-raycast-and-the-sale-title.md": {
+      "sha": "919f020f2740f0d542626731ef8e252f8cb2d1f28b0c54bd4dca37e816c2f43a",
+      "locked": false
+    }
+  }
 }
